@@ -1,0 +1,2097 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>주님의길교회 | 말씀100, 기도100</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans KR & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FAF8F2',
+            cream: '#F1ECE1',
+            navy: {
+              DEFAULT: '#1B365D',
+              light: '#294B7A',
+              dark: '#12243F',
+            },
+            gold: {
+              DEFAULT: '#C2933E',
+              light: '#E6C37A',
+              soft: '#FBF3E0',
+            },
+            sage: {
+              DEFAULT: '#4F6F52',
+              light: '#678C6A',
+              soft: '#EBF2EC',
+            },
+          },
+          fontFamily: {
+            sans: ['"Noto Sans KR"', '"Inter"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html, body {
+      height: 100dvh;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background-color: #FAF8F2;
+      color: #1F2937;
+      font-family: 'Noto Sans KR', 'Inter', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior: none;
+    }
+    .safe-bottom {
+      padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+    }
+    .safe-top {
+      padding-top: max(0.6rem, env(safe-area-inset-top));
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.95); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.2s ease-out forwards;
+    }
+    @keyframes slideUp {
+      0% { transform: translateY(100%); }
+      100% { transform: translateY(0); }
+    }
+    .animate-slide-up {
+      animation: slideUp 0.25s ease-out forwards;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-ivory text-gray-800 antialiased flex flex-col">
+
+  <!-- ==================== 1. 간편 로그인 화면 ==================== -->
+  <div id="loginScreen" class="hidden fixed inset-0 z-50 bg-ivory flex flex-col items-center justify-center p-5 overflow-y-auto">
+    <div class="w-full max-w-sm bg-white rounded-3xl p-6 shadow-xl border border-cream space-y-5 animate-pop">
+      <div class="text-center space-y-2">
+        <div class="w-16 h-16 mx-auto rounded-full bg-white p-1 flex items-center justify-center shadow-md border border-cream overflow-hidden">
+          <svg viewBox="0 0 100 100" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="주님의길교회 로고">
+              <defs>
+                <clipPath id="logoClipLogin">
+                  <circle cx="50" cy="50" r="46" />
+                </clipPath>
+              </defs>
+              <g clip-path="url(#logoClipLogin)">
+                <!-- 상단 하늘색 그라데이션 밴드 -->
+                <rect x="0" y="0" width="100" height="16" fill="#C9FAFF" />
+                <rect x="0" y="16" width="100" height="12" fill="#5EF2EE" />
+                <rect x="0" y="28" width="100" height="14" fill="#00EBDF" />
+                <rect x="0" y="42" width="100" height="24" fill="#008CF7" />
+                <rect x="0" y="66" width="100" height="34" fill="#000BE6" />
+                <!-- 수평 지평선 아크 -->
+                <path d="M0 68 Q50 58 100 68 L100 72 Q50 62 0 72 Z" fill="#FFFFFF" />
+                <!-- 십자가 -->
+                <rect x="47.2" y="30" width="5.6" height="35" rx="2" fill="#FFFFFF" />
+                <rect x="40" y="38.5" width="20" height="5.2" rx="2" fill="#FFFFFF" />
+                <!-- 굽이치는 길 -->
+                <path d="M46 66 C48 73, 62 74, 58 81 C54 87, 36 88, 34 99 L48 99 C49 91, 67 89, 70 81 C73 73, 56 72, 54 66 Z" fill="#FFFFFF" />
+              </g>
+            </svg>
+        </div>
+        <p class="text-sm font-bold text-gold tracking-wide">주님의길교회</p>
+        <h1 class="text-3xl font-extrabold text-navy tracking-tight">말씀100, 기도100</h1>
+        <p class="text-sm text-gray-600 leading-relaxed">
+          성함과 휴대폰 뒷자리 4자리만 입력하시면<br />
+          별도 회원가입 없이 바로 시작할 수 있습니다.
+        </p>
+      </div>
+
+      <div class="space-y-3">
+        <div>
+          <label for="loginName" class="block text-sm font-bold text-navy mb-1">성함 (이름)</label>
+          <input id="loginName" type="text" placeholder="예: 김아멘" autocomplete="name"
+            class="w-full border-2 border-cream rounded-2xl px-4 py-3 text-lg font-semibold focus:border-navy focus:outline-none bg-ivory/60" />
+        </div>
+        <div>
+          <label for="loginPin" class="block text-sm font-bold text-navy mb-1">휴대폰 뒷자리 4자리</label>
+          <input id="loginPin" type="tel" inputmode="numeric" maxlength="4" placeholder="예: 1234"
+            class="w-full border-2 border-cream rounded-2xl px-4 py-3 text-lg font-bold tracking-[0.25em] focus:border-navy focus:outline-none bg-ivory/60" />
+        </div>
+        <div>
+          <label for="loginRole" class="block text-sm font-bold text-navy mb-1">직분</label>
+          <input id="loginRole" type="text" placeholder="예: 장로, 권사, 집사, 성도, 학생"
+            class="w-full border-2 border-cream rounded-2xl px-4 py-3 text-base font-medium focus:border-navy focus:outline-none bg-ivory/60" />
+        </div>
+      </div>
+
+      <button id="btnEasyLogin" type="button"
+        class="w-full py-3.5 rounded-2xl bg-navy hover:bg-navy-light active:scale-[0.98] transition text-white font-extrabold text-lg shadow-md">
+        시작하기
+      </button>
+
+      <div class="pt-2 border-t border-cream">
+        <p class="text-xs font-bold text-gray-500 text-center mb-2">데모 체험 계정으로 바로 들어가기</p>
+        <div class="flex flex-wrap gap-2 justify-center">
+          <button type="button" data-demo="김은혜_1234" class="demo-login-btn text-xs font-bold bg-cream hover:bg-gold-soft text-navy px-3 py-1.5 rounded-full transition">김은혜 권사</button>
+          <button type="button" data-demo="박믿음_2345" class="demo-login-btn text-xs font-bold bg-cream hover:bg-gold-soft text-navy px-3 py-1.5 rounded-full transition">박믿음 집사</button>
+          <button type="button" data-demo="최사랑_4567" class="demo-login-btn text-xs font-bold bg-cream hover:bg-gold-soft text-navy px-3 py-1.5 rounded-full transition">최사랑 장로</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 2. 메인 앱 컨테이너 (100dvh 고정) ==================== -->
+  <div class="w-full max-w-md mx-auto h-[100dvh] flex flex-col bg-ivory shadow-xl relative overflow-hidden">
+
+    <!-- 상단 헤더 (고정) -->
+    <header class="shrink-0 z-30 bg-navy text-white px-4 pb-2.5 safe-top shadow-md rounded-b-2xl">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <div class="w-9 h-9 rounded-full bg-white p-0.5 flex items-center justify-center shrink-0 overflow-hidden shadow-sm">
+            <svg viewBox="0 0 100 100" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="주님의길교회 로고">
+              <defs>
+                <clipPath id="logoClip">
+                  <circle cx="50" cy="50" r="46" />
+                </clipPath>
+              </defs>
+              <g clip-path="url(#logoClip)">
+                <!-- 상단 하늘색 그라데이션 밴드 -->
+                <rect x="0" y="0" width="100" height="16" fill="#C9FAFF" />
+                <rect x="0" y="16" width="100" height="12" fill="#5EF2EE" />
+                <rect x="0" y="28" width="100" height="14" fill="#00EBDF" />
+                <rect x="0" y="42" width="100" height="24" fill="#008CF7" />
+                <rect x="0" y="66" width="100" height="34" fill="#000BE6" />
+                <!-- 수평 지평선 아크 -->
+                <path d="M0 68 Q50 58 100 68 L100 72 Q50 62 0 72 Z" fill="#FFFFFF" />
+                <!-- 십자가 -->
+                <rect x="47.2" y="30" width="5.6" height="35" rx="2" fill="#FFFFFF" />
+                <rect x="40" y="38.5" width="20" height="5.2" rx="2" fill="#FFFFFF" />
+                <!-- 굽이치는 길 -->
+                <path d="M46 66 C48 73, 62 74, 58 81 C54 87, 36 88, 34 99 L48 99 C49 91, 67 89, 70 81 C73 73, 56 72, 54 66 Z" fill="#FFFFFF" />
+              </g>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <p class="text-xs text-gold-light font-bold tracking-wide leading-tight truncate">주님의길교회</p>
+              <span id="connBadge" class="inline-flex items-center gap-1 text-[10px] font-bold bg-white/15 px-1.5 py-0.5 rounded-full text-white/95 shrink-0">
+                <span id="connDot" class="w-1.5 h-1.5 rounded-full bg-amber-300"></span>
+                <span id="connText">연결 중</span>
+              </span>
+            </div>
+            <h1 class="text-base font-extrabold tracking-tight leading-snug truncate">말씀100, 기도100</h1>
+          </div>
+        </div>
+
+        <!-- 사용자 프로필 및 로그아웃 드롭다운 버튼 -->
+        <div class="relative shrink-0">
+          <button id="btnUserMenu" type="button"
+            class="flex items-center gap-1.5 bg-white/15 hover:bg-white/25 active:scale-95 transition px-3 py-1.5 rounded-full text-base font-extrabold border border-white/20">
+            <span class="w-2 h-2 rounded-full bg-gold-light shrink-0"></span>
+            <span id="headerUserPill" class="max-w-[130px] truncate">성도님</span>
+            <svg class="w-3 h-3 text-white/80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+          </button>
+          <div id="userDropdown" class="hidden absolute right-0 mt-2 w-40 bg-white rounded-2xl shadow-xl border border-cream py-1.5 z-50 text-gray-800 animate-pop">
+            <div class="px-3.5 py-2 border-b border-cream">
+              <p id="dropdownUserName" class="text-sm font-extrabold text-navy truncate">김은혜 권사</p>
+              <p id="dropdownUserPin" class="text-xs text-gray-500">뒷자리 1234</p>
+            </div>
+            <button id="btnLogout" type="button" class="w-full text-left px-3.5 py-2.5 text-sm font-bold text-rose-600 hover:bg-rose-50 transition">
+              로그아웃
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 메인 콘텐츠 영역 (flex-1, 화면 길이 고정) -->
+    <main class="flex-1 min-h-0 px-3.5 py-2.5 flex flex-col overflow-hidden">
+
+      <!-- ==================== TAB 1: 홈 (Home) ==================== -->
+      <section id="tab-home" class="h-full flex flex-col gap-2 overflow-y-auto no-scrollbar pb-1">
+        <!-- 환영 인사 배너 (감사 메시지 제외, 슬림형) -->
+        <div class="bg-gradient-to-br from-navy via-navy-light to-[#2B5975] text-white rounded-2xl px-4 py-2.5 shadow-md relative overflow-hidden shrink-0">
+          <div class="absolute -right-6 -top-6 w-20 h-20 rounded-full bg-gold/20 blur-xl pointer-events-none"></div>
+          <h2 class="text-[17px] sm:text-lg font-extrabold tracking-tight text-center leading-snug">
+            말씀의 닻을 내리고, 기도의 돛을 올리라
+          </h2>
+        </div>
+
+        <!-- 나의 말씀100 요약 카드 (따뜻한 골드 테마) -->
+        <div class="bg-[#FFFDF5] rounded-2xl p-3 shadow-sm border-2 border-gold/60 border-l-[6px] border-l-gold space-y-1.5 shrink-0">
+          <div class="flex items-center gap-2 min-w-0">
+            <div class="w-8 h-8 rounded-xl bg-gold-soft text-gold flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+              </svg>
+            </div>
+            <p id="homeBibleLine" class="text-[14px] sm:text-[15px] font-extrabold text-navy whitespace-nowrap truncate">말씀100 : 누적 0권/66권 (0%)</p>
+          </div>
+          <div class="w-full h-2.5 bg-cream rounded-full overflow-hidden">
+            <div id="homeBibleBar" class="h-full bg-gradient-to-r from-gold to-gold-light rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+          <div class="pt-0.5">
+            <div class="flex items-center justify-between mb-1">
+              <p class="text-xs font-bold text-gray-600">말씀 통독 목표 선택</p>
+            </div>
+            <div id="homeBibleRoundBtns" class="grid grid-cols-5 gap-1">
+              <!-- JS 렌더링 -->
+            </div>
+          </div>
+        </div>
+
+        <!-- 나의 기도100 요약 카드 + 기도 작정 체크란 (세이지 그린 테마) -->
+        <div class="bg-[#F4F9F4] rounded-2xl p-3 shadow-sm border-2 border-sage/60 border-l-[6px] border-l-sage space-y-1.5 shrink-0">
+          <div class="flex items-center gap-2 min-w-0">
+            <div class="w-8 h-8 rounded-xl bg-sage-soft text-sage flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+              </svg>
+            </div>
+            <p id="homePrayerLine" class="text-[14px] sm:text-[15px] font-extrabold text-navy whitespace-nowrap truncate">기도100 : 누적 0회 참석/100회 (0%)</p>
+          </div>
+          <div class="w-full h-2.5 bg-cream rounded-full overflow-hidden">
+            <div id="homePrayerBar" class="h-full bg-sage rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+          <!-- 기도 작정 체크란 -->
+          <div class="pt-0.5">
+            <p class="text-xs font-bold text-gray-600 mb-1">기도회 참석 목표 선택</p>
+            <div id="homePrayerGoalBtns" class="grid grid-cols-5 gap-1">
+              <!-- JS 렌더링 -->
+            </div>
+          </div>
+        </div>
+
+        <!-- 빠른 실행 버튼 (슬림형, 겹침 방지 shrink-0) -->
+        <div class="shrink-0 mt-auto pt-1 space-y-1.5">
+          <h3 class="text-sm font-extrabold text-gray-700 px-1">오늘의 빠른 기록</h3>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="btnQuickBible" type="button"
+              class="bg-gold hover:bg-[#B08332] active:scale-[0.98] transition text-white rounded-2xl px-3 py-2.5 text-left shadow-sm flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-xl bg-white/20 text-white flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <path d="M20 6L9 17l-5-5" />
+                </svg>
+              </div>
+              <p class="text-[15px] font-extrabold text-white leading-tight">말씀 통독<br />체크하기</p>
+            </button>
+
+            <button id="btnQuickPrayer" type="button"
+              class="bg-sage hover:bg-sage-light active:scale-[0.98] transition text-white rounded-2xl px-3 py-2.5 text-left shadow-sm flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <path d="M20 6L9 17l-5-5" />
+                </svg>
+              </div>
+              <p class="text-[15px] font-extrabold leading-tight">기도회 출석<br />체크하기</p>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: 말씀100 (Bible Reading) ==================== -->
+      <section id="tab-bible" class="hidden h-full flex flex-col gap-2 overflow-hidden">
+        <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-cream space-y-2 shrink-0">
+          <div class="flex items-center min-w-0">
+            <h2 id="bibleTabLine" class="text-[15px] sm:text-base font-extrabold text-navy whitespace-nowrap truncate">말씀100 : 누적 0권/66권 (0%)</h2>
+          </div>
+          <div class="w-full h-3 bg-cream rounded-full overflow-hidden">
+            <div id="bibleProgressBar" class="h-full bg-gradient-to-r from-gold to-gold-light rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+
+          <!-- 말씀 통독 선택 박스: 1독, 2독, 3독, 4독이상 -->
+          <div class="flex items-center justify-between gap-2 pt-0.5">
+            <div class="grid grid-cols-5 gap-1 flex-1" id="bibleRoundBtns">
+              <!-- JS 렌더링 -->
+            </div>
+          </div>
+
+          <!-- 1독 완료 시 다음 통독 이어가기 버튼 -->
+          <button id="btnNextBibleRound" type="button"
+            class="hidden w-full py-2 rounded-xl bg-navy hover:bg-navy-light text-gold-light font-extrabold text-xs shadow-sm transition">
+            🎉 66권 완독! 다음 통독 시작하기 (체크 초기화)
+          </button>
+
+          <!-- 현재 통독 체크 초기화 버튼 -->
+          <div class="flex justify-end">
+            <button id="btnResetBibleChecks" type="button"
+              class="text-[11px] font-bold text-gray-500 hover:text-rose-600 underline underline-offset-2 transition">
+              ↻ 현재 통독 66권 체크 초기화
+            </button>
+          </div>
+        </div>
+
+        <!-- 필터 버튼: 전체 / 구약 / 신약 -->
+        <div class="grid grid-cols-3 gap-1.5 bg-cream/80 p-1 rounded-xl shrink-0">
+          <button type="button" data-filter="ALL" class="bible-filter-btn py-1.5 rounded-lg text-xs font-extrabold transition bg-white text-navy shadow-sm">
+            전체 (66권)
+          </button>
+          <button type="button" data-filter="OT" class="bible-filter-btn py-1.5 rounded-lg text-xs font-extrabold transition text-gray-500">
+            구약 (39권)
+          </button>
+          <button type="button" data-filter="NT" class="bible-filter-btn py-1.5 rounded-lg text-xs font-extrabold transition text-gray-500">
+            신약 (27권)
+          </button>
+        </div>
+
+        <!-- 성경 66권 내부 스크롤 그리드 -->
+        <div id="bibleGrid" class="flex-1 min-h-0 overflow-y-auto no-scrollbar grid grid-cols-2 gap-1.5 content-start pb-1">
+          <!-- JS 렌더링 -->
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: 기도100 (Prayer Calendar) ==================== -->
+      <section id="tab-prayer" class="hidden h-full flex flex-col gap-1.5 overflow-hidden">
+        <div class="bg-white rounded-2xl p-2.5 shadow-sm border border-cream space-y-1.5 shrink-0">
+          <div class="flex items-center min-w-0">
+            <h2 id="prayerTabLine" class="text-[15px] sm:text-base font-extrabold text-navy whitespace-nowrap truncate">기도100 : 누적 0회 참석/100회 (0%)</h2>
+          </div>
+          <div class="w-full h-2 bg-cream rounded-full overflow-hidden">
+            <div id="prayerProgressBar" class="h-full bg-sage rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <!-- 기도 작정 체크란 -->
+          <div id="prayerTabGoalBtns" class="grid grid-cols-5 gap-1">
+            <!-- JS 렌더링 -->
+          </div>
+        </div>
+
+        <!-- 월간 달력 (컴팩트 높이로 하단 출석 기록 확보) -->
+        <div class="bg-white rounded-2xl p-2 shadow-sm border border-cream shrink-0">
+          <div class="flex items-center justify-between mb-1">
+            <button id="btnPrevMonth" type="button" class="w-7 h-7 rounded-lg bg-cream hover:bg-gold-soft text-navy flex items-center justify-center text-base font-bold">‹</button>
+            <h3 id="calTitle" class="text-sm font-extrabold text-navy">2026년 12월</h3>
+            <button id="btnNextMonth" type="button" class="w-7 h-7 rounded-lg bg-cream hover:bg-gold-soft text-navy flex items-center justify-center text-base font-bold">›</button>
+          </div>
+          <div class="grid grid-cols-7 gap-0.5 text-center text-xs font-extrabold text-gray-500 mb-0.5">
+            <span class="text-rose-600">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="text-blue-600">토</span>
+          </div>
+          <div id="calGrid" class="grid grid-cols-7 gap-0.5">
+            <!-- JS 렌더링 -->
+          </div>
+        </div>
+
+        <!-- 최근 기도회 출석 기록 (내부 스크롤) -->
+        <div class="flex-1 min-h-0 bg-white rounded-2xl p-2.5 shadow-sm border border-cream flex flex-col overflow-hidden">
+          <h3 class="text-sm font-extrabold text-navy mb-1 shrink-0">최근 기도회 출석 기록</h3>
+          <div id="recentPrayerList" class="flex-1 min-h-0 overflow-y-auto no-scrollbar space-y-0.5">
+            <!-- JS 렌더링 -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: 전체 / 교역자 전용 (Pastor Admin) ==================== -->
+      <section id="tab-pastor" class="hidden h-full flex flex-col gap-2 overflow-hidden">
+
+
+
+
+        <!-- 전 성도 공개: 전체 참여 현황 요약 (한 화면 맞춤) -->
+        <div id="pastorLockedNotice" class="flex-1 min-h-0 flex flex-col gap-2 overflow-y-auto no-scrollbar">
+          <!-- 총 참여 성도 수 -->
+          <div class="bg-gradient-to-br from-navy via-navy-light to-[#2B5975] text-white rounded-2xl px-4 py-3 shadow-md flex items-center justify-between shrink-0">
+            <h3 class="text-base font-extrabold">전체 참여 성도 수</h3>
+            <p class="text-2xl font-extrabold tracking-tight"><span id="pubTotalMembers">0</span><span class="text-sm font-bold text-white/80">명</span></p>
+          </div>
+
+          <!-- 말씀100 전체 진행 상황 (100독 기준 그래프) -->
+          <div class="bg-[#FFFDF5] rounded-2xl p-3 border-2 border-gold/60 border-l-[6px] border-l-gold shadow-sm space-y-1.5 shrink-0">
+            <div class="flex items-center justify-between">
+              <div>
+                <h4 class="text-base font-extrabold text-navy">말씀100 전체 참여 현황</h4>
+                <p class="text-xs text-gray-600">참여: <strong id="pubBibleParticipants">0</strong>명</p>
+              </div>
+              <div class="text-right">
+                <p class="text-2xl font-extrabold text-gold leading-tight"><span id="pubBibleGoalPct">0</span>%</p>
+                <p class="text-[11px] font-bold text-gray-500">100독 목표</p>
+              </div>
+            </div>
+            <div class="w-full h-3 bg-cream rounded-full overflow-hidden">
+              <div id="pubBibleBar" class="h-full bg-gradient-to-r from-gold to-gold-light rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <div class="flex items-center justify-between text-xs text-gray-600">
+              <span>개인 평균 통독률: <strong id="pubBibleAvgPct" class="text-navy">0%</strong></span>
+              <span>누적: <strong id="pubBibleTotalBooks" class="text-gold">0권</strong></span>
+            </div>
+            <div class="pt-1 border-t border-gold/25 flex items-center justify-between text-xs">
+              <span class="font-bold text-gray-700">통독 합계</span>
+              <strong id="pubBibleTotalRounds" class="text-sm font-extrabold text-navy">0독 <span class="text-xs font-semibold text-gray-500">(완독 0독)</span></strong>
+            </div>
+          </div>
+
+          <!-- 기도100 전체 진행 상황 -->
+          <div class="bg-[#F4F9F4] rounded-2xl p-3 border-2 border-sage/60 border-l-[6px] border-l-sage shadow-sm space-y-1.5 shrink-0">
+            <div class="flex items-center justify-between">
+              <div>
+                <h4 class="text-base font-extrabold text-navy">기도100 전체 참여 현황</h4>
+                <p class="text-xs text-gray-600">참여: <strong id="pubPrayerParticipants">0</strong>명</p>
+              </div>
+              <p class="text-2xl font-extrabold text-sage"><span id="pubPrayerPartPct">0</span>%</p>
+            </div>
+            <div class="w-full h-3 bg-cream rounded-full overflow-hidden">
+              <div id="pubPrayerBar" class="h-full bg-sage rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <div class="flex items-center justify-end text-xs text-gray-600">
+              <span>누적: <strong id="pubPrayerTotalCount" class="text-sage">0회</strong></span>
+            </div>
+            <div class="pt-1.5 border-t border-sage/25 grid grid-cols-2 gap-1.5 text-xs">
+              <div class="bg-white/90 rounded-xl px-2.5 py-1.5 border border-sage/30 flex items-center justify-between">
+                <span class="font-bold text-sage">새벽 기도회</span>
+                <strong id="pubPrayerDawnCnt" class="text-navy font-extrabold">0회</strong>
+              </div>
+              <div class="bg-white/90 rounded-xl px-2.5 py-1.5 border border-gold/30 flex items-center justify-between">
+                <span class="font-bold text-gold">금요 기도회</span>
+                <strong id="pubPrayerFridayCnt" class="text-navy font-extrabold">0회</strong>
+              </div>
+              <div class="bg-white/90 rounded-xl px-2.5 py-1.5 border border-blue-200 flex items-center justify-between">
+                <span class="font-bold text-blue-700">수요 낮,저녁</span>
+                <strong id="pubPrayerWedCnt" class="text-navy font-extrabold">0회</strong>
+              </div>
+              <div class="bg-white/90 rounded-xl px-2.5 py-1.5 border border-gray-200 flex items-center justify-between">
+                <span class="font-bold text-gray-700">전도 참여</span>
+                <strong id="pubPrayerEtcCnt" class="text-navy font-extrabold">0회</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 완독자 / 기도회 목표 달성자 자동 알림 배너 (교역자 인증 시 표시) -->
+        <div id="pastorAchieverBox" class="hidden bg-gradient-to-r from-[#FFF7E2] to-[#EEF7EE] rounded-xl px-2.5 py-1.5 border border-gold/40 shadow-sm shrink-0 space-y-0.5">
+          <p id="pastorBibleAchievers" class="hidden text-[11px] font-extrabold text-amber-800 truncate"></p>
+          <p id="pastorPrayerAchievers" class="hidden text-[11px] font-extrabold text-sage truncate"></p>
+        </div>
+
+        <!-- KPI 요약 카드 (교역자 인증 시 표시, 컴팩트) -->
+        <div id="pastorKpiGrid" class="hidden grid grid-cols-3 gap-1 shrink-0">
+          <div class="bg-white rounded-xl py-1 px-2 border border-cream text-center flex items-center justify-center gap-1.5">
+            <span class="text-[10px] text-gray-500 font-semibold">성도 수</span>
+            <span class="text-xs font-extrabold text-navy"><span id="kpiMembers">0</span>명</span>
+          </div>
+          <div class="bg-white rounded-xl py-1 px-2 border border-cream text-center flex items-center justify-center gap-1.5">
+            <span class="text-[10px] text-gray-500 font-semibold">말씀 평균</span>
+            <span class="text-xs font-extrabold text-gold"><span id="kpiAvgBible">0</span>%</span>
+          </div>
+          <div class="bg-white rounded-xl py-1 px-2 border border-cream text-center flex items-center justify-center gap-1.5">
+            <span class="text-[10px] text-gray-500 font-semibold">기도 평균</span>
+            <span class="text-xs font-extrabold text-sage"><span id="kpiAvgPrayer">0</span>%</span>
+          </div>
+        </div>
+
+        <!-- 매주별 말씀100·기도100 참여율 그래프 (컴팩트 높이, 좌우 드래그 스크롤 지원) -->
+        <div id="pastorWeeklyChartCard" class="hidden bg-white rounded-xl px-2.5 py-1.5 border border-cream shadow-sm shrink-0">
+          <div class="flex items-center justify-between mb-1">
+            <p class="text-[10px] font-extrabold text-navy">매주 참여율 (최근 8주 · 좌우 드래그)</p>
+            <div class="flex items-center gap-2 text-[9px] font-bold">
+              <span class="inline-flex items-center gap-1 text-gold"><span class="w-1.5 h-1.5 rounded-sm bg-gold"></span>말씀100</span>
+              <span class="inline-flex items-center gap-1 text-sage"><span class="w-1.5 h-1.5 rounded-sm bg-sage"></span>기도100</span>
+            </div>
+          </div>
+          <div id="pastorWeeklyChartWrap" class="overflow-x-auto no-scrollbar -mx-1 px-1 cursor-grab active:cursor-grabbing">
+            <div id="pastorWeeklyChart" class="flex items-end gap-1.5 h-16 pt-1 w-max">
+              <!-- JS 렌더링 -->
+            </div>
+          </div>
+        </div>
+
+        <!-- 검색창 (교역자 인증 시 표시, 컴팩트) -->
+        <input id="pastorSearch" type="text" placeholder="성도 이름, 직분, 뒷자리 검색..."
+          class="hidden w-full bg-white border-2 border-cream rounded-xl px-3 py-1.5 text-xs focus:border-navy focus:outline-none shrink-0" />
+
+        <!-- 성도별 현황 리스트 (교역자 인증 시 표시, 내부 스크롤) -->
+        <div id="pastorList" class="hidden flex-1 min-h-0 overflow-y-auto no-scrollbar space-y-2 pb-1">
+          <!-- JS 렌더링 -->
+        </div>
+        <!-- 교역자 관리자 권한 카드 (하단 배치) -->
+        <div id="pastorAuthCard" class="bg-white rounded-2xl px-3 py-2 border-2 border-cream shadow-sm flex items-center justify-between gap-2 shrink-0 mt-auto">
+          <p id="pastorAuthStatus" class="text-xs font-extrabold text-navy truncate">🔒 교역자 확인</p>
+          <div class="flex items-center gap-1 shrink-0">
+            <button id="btnExportCSV" type="button"
+              class="hidden text-[11px] font-extrabold bg-sage hover:bg-sage-light active:scale-95 transition text-white px-2.5 py-1.5 rounded-lg shadow-sm shrink-0">
+              CSV
+            </button>
+            <button id="btnPastorPinChange" type="button"
+              class="hidden text-[11px] font-bold bg-cream text-navy px-2 py-1.5 rounded-lg">
+              비번
+            </button>
+            <button id="btnPastorAddMember" type="button"
+              class="hidden text-[11px] font-extrabold bg-gold text-white px-2 py-1.5 rounded-lg">
+              + 추가
+            </button>
+            <button id="btnPastorAuthToggle" type="button"
+              class="text-[11px] font-extrabold bg-navy hover:bg-navy-light text-white px-2.5 py-1.5 rounded-lg">
+              교역자 인증
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 하단 고정 내비게이션 (선명한 버튼형 구분) -->
+    <nav class="shrink-0 w-full bg-white border-t-2 border-cream z-40 safe-bottom shadow-[0_-6px_24px_rgba(27,54,93,0.10)]">
+      <div class="grid grid-cols-4 gap-1.5 px-2 pt-2 pb-1">
+        <button type="button" data-tab="home" class="nav-btn flex flex-col items-center justify-center py-2 px-1 rounded-2xl gap-0.5 transition active:scale-95 bg-navy text-white font-extrabold shadow-sm border-2 border-navy">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+            <polyline points="9 22 9 12 15 12 15 22" />
+          </svg>
+          <span class="text-xs tracking-tight">홈</span>
+        </button>
+        <button type="button" data-tab="bible" class="nav-btn flex flex-col items-center justify-center py-2 px-1 rounded-2xl gap-0.5 transition active:scale-95 bg-[#FFF9EC] text-gold font-extrabold border-2 border-gold/50">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+          </svg>
+          <span class="text-xs tracking-tight">말씀100</span>
+        </button>
+        <button type="button" data-tab="prayer" class="nav-btn flex flex-col items-center justify-center py-2 px-1 rounded-2xl gap-0.5 transition active:scale-95 bg-[#F2F8F2] text-sage font-extrabold border-2 border-sage/50">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+            <line x1="16" y1="2" x2="16" y2="6" />
+            <line x1="8" y1="2" x2="8" y2="6" />
+            <line x1="3" y1="10" x2="21" y2="10" />
+          </svg>
+          <span class="text-xs tracking-tight">기도100</span>
+        </button>
+        <button type="button" data-tab="pastor" class="nav-btn flex flex-col items-center justify-center py-2 px-1 rounded-2xl gap-0.5 transition active:scale-95 bg-slate-100 text-navy font-extrabold border-2 border-navy/25">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+          </svg>
+          <span class="text-xs tracking-tight">통계</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- ==================== 3. 기도회 출석 체크 바텀 시트 ==================== -->
+  <div id="prayerModal" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-[2px] flex items-end justify-center">
+    <div class="w-full max-w-md bg-white rounded-t-3xl p-5 pb-8 safe-bottom shadow-2xl space-y-4 animate-slide-up">
+      <div class="w-12 h-1.5 bg-gray-200 rounded-full mx-auto"></div>
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-xs font-extrabold text-sage">기도회 출석 체크</p>
+          <h3 id="modalDateTitle" class="text-xl font-extrabold text-navy">2026-12-26</h3>
+        </div>
+        <button id="btnClosePrayerModal" type="button" class="w-10 h-10 rounded-full bg-cream text-gray-600 font-bold text-lg">✕</button>
+      </div>
+      <div id="prayerTypeList" class="space-y-2.5">
+        <!-- JS 렌더링 -->
+      </div>
+      <button id="btnSavePrayer" type="button"
+        class="w-full py-4 rounded-2xl bg-sage hover:bg-sage-light active:scale-[0.98] transition text-white font-extrabold text-lg shadow-md">
+        저장하기
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== 4. 교역자 비밀번호 인증 모달 ==================== -->
+  <div id="pastorAuthModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-[2px] flex items-center justify-center p-5">
+    <div class="w-full max-w-xs bg-white rounded-3xl p-6 shadow-2xl space-y-4 animate-pop">
+      <div class="text-center space-y-1">
+        <div class="w-12 h-12 mx-auto rounded-2xl bg-navy/10 text-navy flex items-center justify-center text-2xl">🔐</div>
+        <h3 class="text-lg font-extrabold text-navy">교역자 권한 인증</h3>
+        <p class="text-xs text-gray-500">수정·삭제 기능을 사용하려면<br />교역자 비밀번호를 입력해 주세요.</p>
+      </div>
+      <div>
+        <input id="pastorPinInput" type="password" inputmode="numeric" placeholder="비밀번호 입력"
+          class="w-full border-2 border-cream rounded-2xl px-4 py-3 text-center text-lg font-extrabold tracking-[0.3em] focus:border-navy focus:outline-none" />
+        <p class="text-[11px] text-gray-400 text-center mt-2">초기 비밀번호는 <strong>1004</strong>입니다. 인증 후 변경할 수 있습니다.</p>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <button id="btnCancelPastorAuth" type="button"
+          class="py-3 rounded-2xl bg-cream text-gray-700 font-bold text-sm">취소</button>
+        <button id="btnConfirmPastorAuth" type="button"
+          class="py-3 rounded-2xl bg-navy text-white font-extrabold text-sm">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 5. 교역자 비밀번호 변경 모달 ==================== -->
+  <div id="pastorPinChangeModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-[2px] flex items-center justify-center p-5">
+    <div class="w-full max-w-xs bg-white rounded-3xl p-6 shadow-2xl space-y-4 animate-pop">
+      <div class="text-center space-y-1">
+        <h3 class="text-lg font-extrabold text-navy">교역자 비밀번호 변경</h3>
+        <p class="text-xs text-gray-500">새 비밀번호(4~8자리 숫자 권장)를 입력해 주세요.</p>
+      </div>
+      <div class="space-y-2.5">
+        <input id="newPastorPin" type="password" inputmode="numeric" maxlength="8" placeholder="새 비밀번호"
+          class="w-full border-2 border-cream rounded-2xl px-4 py-3 text-center text-base font-bold focus:border-navy focus:outline-none" />
+        <input id="newPastorPinConfirm" type="password" inputmode="numeric" maxlength="8" placeholder="새 비밀번호 확인"
+          class="w-full border-2 border-cream rounded-2xl px-4 py-3 text-center text-base font-bold focus:border-navy focus:outline-none" />
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <button id="btnCancelPinChange" type="button"
+          class="py-3 rounded-2xl bg-cream text-gray-700 font-bold text-sm">취소</button>
+        <button id="btnSavePinChange" type="button"
+          class="py-3 rounded-2xl bg-navy text-white font-extrabold text-sm">변경 저장</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 6. 성도 명단/기록 수정·추가 바텀 시트 ==================== -->
+  <div id="editMemberModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-[2px] flex items-end justify-center">
+    <div class="w-full max-w-md max-h-[88vh] bg-white rounded-t-3xl flex flex-col shadow-2xl animate-slide-up overflow-hidden">
+      <div class="px-5 pt-4 pb-3 border-b border-cream flex items-center justify-between shrink-0">
+        <div>
+          <p class="text-xs font-extrabold text-gold">교역자 전용 관리</p>
+          <h3 id="editModalTitle" class="text-lg font-extrabold text-navy">성도 정보 및 기록 수정</h3>
+        </div>
+        <button id="btnCloseEditModal" type="button" class="w-9 h-9 rounded-full bg-cream text-gray-600 font-bold">✕</button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto px-5 py-4 space-y-5">
+        <div class="space-y-3">
+          <h4 class="text-sm font-extrabold text-navy">기본 정보 (오타 수정)</h4>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label for="editName" class="block text-xs font-bold text-gray-600 mb-1">성함</label>
+              <input id="editName" type="text" placeholder="예: 김아멘"
+                class="w-full border-2 border-cream rounded-xl px-3 py-2.5 text-sm font-bold focus:border-navy focus:outline-none" />
+            </div>
+            <div>
+              <label for="editPin" class="block text-xs font-bold text-gray-600 mb-1">뒷자리 4자리</label>
+              <input id="editPin" type="tel" inputmode="numeric" maxlength="4" placeholder="1234"
+                class="w-full border-2 border-cream rounded-xl px-3 py-2.5 text-sm font-bold tracking-widest focus:border-navy focus:outline-none" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label for="editRole" class="block text-xs font-bold text-gray-600 mb-1">직분</label>
+              <input id="editRole" type="text" placeholder="예: 권사, 집사, 장로, 성도"
+                class="w-full border-2 border-cream rounded-xl px-3 py-2.5 text-sm font-semibold focus:border-navy focus:outline-none" />
+            </div>
+            <div>
+              <label for="editPrayerGoal" class="block text-xs font-bold text-gray-600 mb-1">기도 작정</label>
+              <select id="editPrayerGoal" class="w-full border-2 border-cream rounded-xl px-3 py-2.5 text-sm font-bold bg-white focus:border-navy focus:outline-none">
+                <option value="70">기도70</option>
+                <option value="100">기도100</option>
+                <option value="200">기도200</option>
+                <option value="300">기도300</option>
+                <option value="365">기도365</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-2.5 border-t border-cream pt-4">
+          <div class="flex items-center justify-between">
+            <h4 class="text-sm font-extrabold text-navy">말씀100 기록 (<span id="editBibleCount">0</span>/66권)</h4>
+            <div class="flex gap-1.5">
+              <button id="btnEditBibleAll" type="button" class="text-[11px] font-bold bg-gold-soft text-gold px-2.5 py-1 rounded-lg">전체 체크</button>
+              <button id="btnEditBibleNone" type="button" class="text-[11px] font-bold bg-cream text-gray-600 px-2.5 py-1 rounded-lg">전체 해제</button>
+            </div>
+          </div>
+          <div id="editBibleGrid" class="grid grid-cols-3 gap-1.5 max-h-44 overflow-y-auto p-1 bg-ivory rounded-2xl border border-cream">
+            <!-- JS 렌더링 -->
+          </div>
+        </div>
+
+        <div class="space-y-2.5 border-t border-cream pt-4">
+          <h4 class="text-sm font-extrabold text-navy">기도100 기록 (<span id="editPrayerCount">0</span>회)</h4>
+          <div class="flex gap-1.5 items-center">
+            <input id="editAddPrayerDate" type="date"
+              class="flex-1 min-w-0 border border-cream rounded-xl px-2.5 py-2 text-xs font-bold focus:border-navy focus:outline-none" />
+            <select id="editAddPrayerType"
+              class="border border-cream rounded-xl px-2 py-2 text-xs font-bold bg-white focus:border-navy focus:outline-none">
+              <option value="dawn">새벽 기도회</option>
+              <option value="friday">금요 기도회</option>
+              <option value="wed">수요 낮,저녁</option>
+              <option value="etc">전도 참여</option>
+            </select>
+            <button id="btnEditAddPrayer" type="button"
+              class="bg-sage text-white text-xs font-extrabold px-3 py-2 rounded-xl shrink-0">추가</button>
+          </div>
+          <div id="editPrayerList" class="space-y-1.5 max-h-44 overflow-y-auto">
+            <!-- JS 렌더링 -->
+          </div>
+        </div>
+      </div>
+
+      <div class="px-5 py-3.5 border-t border-cream bg-white safe-bottom flex items-center gap-2 shrink-0">
+        <button id="btnDeleteMember" type="button"
+          class="hidden px-4 py-3.5 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-extrabold text-sm shrink-0">
+          성도 삭제
+        </button>
+        <button id="btnSaveEditMember" type="button"
+          class="flex-1 py-3.5 rounded-2xl bg-navy hover:bg-navy-light active:scale-[0.98] transition text-white font-extrabold text-base shadow-md">
+          저장하기
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 토스트 알림 -->
+  <div id="toast" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-[60] bg-navy text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-xl whitespace-nowrap">
+    저장되었습니다.
+  </div>
+
+  <!-- ==================== 7. 애플리케이션 스크립트 (Firebase v11 CDN) ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyAuD4kN3jOFvQ3SpuTfLJN6dbfKqskT63k",
+      authDomain: "lordchurch100100.firebaseapp.com",
+      projectId: "lordchurch100100",
+      storageBucket: "lordchurch100100.firebasestorage.app",
+      messagingSenderId: "128187858134",
+      appId: "1:128187858134:web:8b6f2d2fa76326b3751d77",
+      measurementId: "G-JDETCQB2WM"
+    };
+
+    const STORAGE_USER_KEY = 'lordchurch_user_id_v1';
+    const STORAGE_MEMBERS_KEY = 'lordchurch_members_cache_v1';
+    const STORAGE_PASTOR_PIN_KEY = 'lordchurch_pastor_pin_v1';
+    const DEFAULT_PASTOR_PIN = '1004';
+
+    const PRAYER_GOALS = [70, 100, 200, 300, 365];
+    const BIBLE_ROUNDS = [
+      { id: '1독', label: '1독' },
+      { id: '2독', label: '2독' },
+      { id: '3독', label: '3독' },
+      { id: '4독', label: '4독' },
+      { id: '5독', label: '5독' }
+    ];
+
+    const BIBLE_BOOKS = [
+      { id: 'OT01', t: 'OT', name: '창세기', abbr: '창' },
+      { id: 'OT02', t: 'OT', name: '출애굽기', abbr: '출' },
+      { id: 'OT03', t: 'OT', name: '레위기', abbr: '레' },
+      { id: 'OT04', t: 'OT', name: '민수기', abbr: '민' },
+      { id: 'OT05', t: 'OT', name: '신명기', abbr: '신' },
+      { id: 'OT06', t: 'OT', name: '여호수아', abbr: '수' },
+      { id: 'OT07', t: 'OT', name: '사사기', abbr: '삿' },
+      { id: 'OT08', t: 'OT', name: '룻기', abbr: '룻' },
+      { id: 'OT09', t: 'OT', name: '사무엘상', abbr: '삼상' },
+      { id: 'OT10', t: 'OT', name: '사무엘하', abbr: '삼하' },
+      { id: 'OT11', t: 'OT', name: '열왕기상', abbr: '왕상' },
+      { id: 'OT12', t: 'OT', name: '열왕기하', abbr: '왕하' },
+      { id: 'OT13', t: 'OT', name: '역대상', abbr: '대상' },
+      { id: 'OT14', t: 'OT', name: '역대하', abbr: '대하' },
+      { id: 'OT15', t: 'OT', name: '에스라', abbr: '스' },
+      { id: 'OT16', t: 'OT', name: '느헤미야', abbr: '느' },
+      { id: 'OT17', t: 'OT', name: '에스더', abbr: '에' },
+      { id: 'OT18', t: 'OT', name: '욥기', abbr: '욥' },
+      { id: 'OT19', t: 'OT', name: '시편', abbr: '시' },
+      { id: 'OT20', t: 'OT', name: '잠언', abbr: '잠' },
+      { id: 'OT21', t: 'OT', name: '전도서', abbr: '전' },
+      { id: 'OT22', t: 'OT', name: '아가', abbr: '아' },
+      { id: 'OT23', t: 'OT', name: '이사야', abbr: '사' },
+      { id: 'OT24', t: 'OT', name: '예레미야', abbr: '렘' },
+      { id: 'OT25', t: 'OT', name: '예레미야애가', abbr: '애' },
+      { id: 'OT26', t: 'OT', name: '에스겔', abbr: '겔' },
+      { id: 'OT27', t: 'OT', name: '다니엘', abbr: '단' },
+      { id: 'OT28', t: 'OT', name: '호세아', abbr: '호' },
+      { id: 'OT29', t: 'OT', name: '요엘', abbr: '욜' },
+      { id: 'OT30', t: 'OT', name: '아모스', abbr: '암' },
+      { id: 'OT31', t: 'OT', name: '오바댜', abbr: '옵' },
+      { id: 'OT32', t: 'OT', name: '요나', abbr: '욘' },
+      { id: 'OT33', t: 'OT', name: '미가', abbr: '미' },
+      { id: 'OT34', t: 'OT', name: '나훔', abbr: '나' },
+      { id: 'OT35', t: 'OT', name: '하박국', abbr: '합' },
+      { id: 'OT36', t: 'OT', name: '스바냐', abbr: '습' },
+      { id: 'OT37', t: 'OT', name: '학개', abbr: '학' },
+      { id: 'OT38', t: 'OT', name: '스가랴', abbr: '슥' },
+      { id: 'OT39', t: 'OT', name: '말라기', abbr: '말' },
+      { id: 'NT01', t: 'NT', name: '마태복음', abbr: '마' },
+      { id: 'NT02', t: 'NT', name: '마가복음', abbr: '막' },
+      { id: 'NT03', t: 'NT', name: '누가복음', abbr: '눅' },
+      { id: 'NT04', t: 'NT', name: '요한복음', abbr: '요' },
+      { id: 'NT05', t: 'NT', name: '사도행전', abbr: '행' },
+      { id: 'NT06', t: 'NT', name: '로마서', abbr: '롬' },
+      { id: 'NT07', t: 'NT', name: '고린도전서', abbr: '고전' },
+      { id: 'NT08', t: 'NT', name: '고린도후서', abbr: '고후' },
+      { id: 'NT09', t: 'NT', name: '갈라디아서', abbr: '갈' },
+      { id: 'NT10', t: 'NT', name: '에베소서', abbr: '엡' },
+      { id: 'NT11', t: 'NT', name: '빌립보서', abbr: '빌' },
+      { id: 'NT12', t: 'NT', name: '골로새서', abbr: '골' },
+      { id: 'NT13', t: 'NT', name: '데살로니가전서', abbr: '살전' },
+      { id: 'NT14', t: 'NT', name: '데살로니가후서', abbr: '살후' },
+      { id: 'NT15', t: 'NT', name: '디모데전서', abbr: '딤전' },
+      { id: 'NT16', t: 'NT', name: '디모데후서', abbr: '딤후' },
+      { id: 'NT17', t: 'NT', name: '디도서', abbr: '딛' },
+      { id: 'NT18', t: 'NT', name: '빌레몬서', abbr: '몬' },
+      { id: 'NT19', t: 'NT', name: '히브리서', abbr: '히' },
+      { id: 'NT20', t: 'NT', name: '야고보서', abbr: '약' },
+      { id: 'NT21', t: 'NT', name: '베드로전서', abbr: '벧전' },
+      { id: 'NT22', t: 'NT', name: '베드로후서', abbr: '벧후' },
+      { id: 'NT23', t: 'NT', name: '요한일서', abbr: '요일' },
+      { id: 'NT24', t: 'NT', name: '요한이서', abbr: '요이' },
+      { id: 'NT25', t: 'NT', name: '요한삼서', abbr: '요삼' },
+      { id: 'NT26', t: 'NT', name: '유다서', abbr: '유' },
+      { id: 'NT27', t: 'NT', name: '요한계시록', abbr: '계' }
+    ];
+
+    // 대한민국 법정 공휴일 (2026~2027)
+    const KR_HOLIDAYS = {
+      '2026-01-01': '신정',
+      '2026-02-16': '설날 연휴', '2026-02-17': '설날', '2026-02-18': '설날 연휴',
+      '2026-03-01': '삼일절', '2026-03-02': '대체공휴일',
+      '2026-05-05': '어린이날', '2026-05-24': '부처님오신날', '2026-05-25': '대체공휴일',
+      '2026-06-06': '현충일',
+      '2026-08-15': '광복절', '2026-08-17': '대체공휴일',
+      '2026-09-24': '추석 연휴', '2026-09-25': '추석', '2026-09-26': '추석 연휴',
+      '2026-10-03': '개천절', '2026-10-05': '대체공휴일',
+      '2026-10-09': '한글날',
+      '2026-12-25': '성탄절',
+      '2027-01-01': '신정',
+      '2027-02-06': '설날 연휴', '2027-02-07': '설날', '2027-02-08': '설날 연휴', '2027-02-09': '대체공휴일',
+      '2027-03-01': '삼일절',
+      '2027-05-05': '어린이날', '2027-05-13': '부처님오신날',
+      '2027-06-06': '현충일',
+      '2027-08-15': '광복절', '2027-08-16': '대체공휴일',
+      '2027-09-14': '추석 연휴', '2027-09-15': '추석', '2027-09-16': '추석 연휴',
+      '2027-10-03': '개천절', '2027-10-04': '대체공휴일',
+      '2027-10-09': '한글날', '2027-10-11': '대체공휴일',
+      '2027-12-25': '성탄절'
+    };
+
+    const PRAYER_TYPES = [
+      { id: 'dawn', label: '새벽 기도회', badge: 'bg-sage-soft text-sage' },
+      { id: 'friday', label: '금요 기도회', badge: 'bg-gold-soft text-gold' },
+      { id: 'wed', label: '수요 낮,저녁', badge: 'bg-blue-50 text-blue-700' },
+      { id: 'etc', label: '전도 참여', badge: 'bg-gray-100 text-gray-700' }
+    ];
+
+    const now = new Date();
+    const pad = (n) => String(n).padStart(2, '0');
+    const fmtDate = (y, m, d) => `${y}-${pad(m + 1)}-${pad(d)}`;
+    const todayKey = fmtDate(now.getFullYear(), now.getMonth(), now.getDate());
+
+    const DEMO_MEMBERS = [
+      {
+        id: '김은혜_1234',
+        name: '김은혜',
+        pin: '1234',
+        role: '권사',
+        bibleRound: '1독',
+        completedRounds: 0,
+        prayerGoal: 100,
+        checkedBooks: BIBLE_BOOKS.slice(0, 42).map((b) => b.id),
+        prayerLogs: { [todayKey]: ['dawn'] }
+      },
+      {
+        id: '박믿음_2345',
+        name: '박믿음',
+        pin: '2345',
+        role: '집사',
+        bibleRound: '1독',
+        completedRounds: 0,
+        prayerGoal: 200,
+        checkedBooks: BIBLE_BOOKS.slice(0, 28).map((b) => b.id),
+        prayerLogs: { [todayKey]: ['dawn', 'friday'] }
+      },
+      {
+        id: '최사랑_4567',
+        name: '최사랑',
+        pin: '4567',
+        role: '장로',
+        bibleRound: '2독',
+        completedRounds: 1,
+        prayerGoal: 300,
+        checkedBooks: BIBLE_BOOKS.slice(0, 66).map((b) => b.id),
+        prayerLogs: { [todayKey]: ['dawn', 'wed'] }
+      }
+    ];
+
+    function loadCachedMembers() {
+      try {
+        const raw = localStorage.getItem(STORAGE_MEMBERS_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch {}
+      return [...DEMO_MEMBERS];
+    }
+
+    function saveCachedMembers() {
+      try { localStorage.setItem(STORAGE_MEMBERS_KEY, JSON.stringify(state.members)); } catch {}
+    }
+
+    function loadPastorPin() {
+      try { return localStorage.getItem(STORAGE_PASTOR_PIN_KEY) || DEFAULT_PASTOR_PIN; }
+      catch { return DEFAULT_PASTOR_PIN; }
+    }
+
+    const state = {
+      activeTab: 'home',
+      bibleFilter: 'ALL',
+      calYear: now.getFullYear(),
+      calMonth: now.getMonth(),
+      selectedDate: todayKey,
+      members: loadCachedMembers(),
+      currentUserId: (() => {
+        try { return localStorage.getItem(STORAGE_USER_KEY); } catch { return null; }
+      })(),
+      online: false,
+      pastorAuthed: false,
+      pastorPin: loadPastorPin(),
+      editingOriginalId: null,
+      editingCheckedBooks: new Set(),
+      editingPrayerLogs: {}
+    };
+
+    let db = null;
+
+    function initFirebase() {
+      const dot = document.getElementById('connDot');
+      const text = document.getElementById('connText');
+      try {
+        const app = initializeApp(FIREBASE_CONFIG);
+        db = getFirestore(app);
+
+        onSnapshot(
+          doc(db, 'settings', 'pastorAuth'),
+          (docSnap) => {
+            if (docSnap.exists() && docSnap.data().pin) {
+              state.pastorPin = String(docSnap.data().pin);
+              try { localStorage.setItem(STORAGE_PASTOR_PIN_KEY, state.pastorPin); } catch {}
+            }
+          },
+          () => {}
+        );
+
+        onSnapshot(
+          collection(db, 'members'),
+          (snapshot) => {
+            state.online = true;
+            dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400';
+            text.textContent = '실시간 연동';
+
+            if (!snapshot.empty) {
+              const list = [];
+              snapshot.forEach((docSnap) => {
+                list.push({ id: docSnap.id, ...docSnap.data() });
+              });
+              state.members = list;
+              saveCachedMembers();
+              renderAll();
+            } else {
+              DEMO_MEMBERS.forEach((m) => saveMember(m));
+            }
+          },
+          () => {
+            state.online = false;
+            dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-300';
+            text.textContent = '오프라인 저장';
+          }
+        );
+      } catch (e) {
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-300';
+        text.textContent = '오프라인 저장';
+      }
+    }
+
+    async function saveMember(member) {
+      saveCachedMembers();
+      if (!db) return;
+      try {
+        await setDoc(doc(db, 'members', member.id), {
+          name: member.name,
+          pin: member.pin,
+          role: member.role || '성도',
+          bibleRound: member.bibleRound || '1독',
+          completedRounds: Number(member.completedRounds || 0),
+          prayerGoal: Number(member.prayerGoal || 100),
+          checkedBooks: member.checkedBooks || [],
+          prayerLogs: member.prayerLogs || {},
+          updatedAt: new Date().toISOString()
+        }, { merge: true });
+      } catch (err) {
+        console.warn('Firestore 저장 오류:', err);
+      }
+    }
+
+    async function deleteMemberFromDb(memberId) {
+      saveCachedMembers();
+      if (!db) return;
+      try { await deleteDoc(doc(db, 'members', memberId)); } catch {}
+    }
+
+    async function savePastorPinToDb(newPin) {
+      state.pastorPin = newPin;
+      try { localStorage.setItem(STORAGE_PASTOR_PIN_KEY, newPin); } catch {}
+      if (!db) return;
+      try {
+        await setDoc(doc(db, 'settings', 'pastorAuth'), {
+          pin: newPin,
+          updatedAt: new Date().toISOString()
+        }, { merge: true });
+      } catch {}
+    }
+
+    function getCurrentMember() {
+      if (!state.currentUserId) return null;
+      return state.members.find((m) => m.id === state.currentUserId) || null;
+    }
+
+    function countPrayersFromLogs(logs) {
+      let total = 0;
+      Object.values(logs || {}).forEach((arr) => {
+        if (Array.isArray(arr)) total += arr.length;
+      });
+      return total;
+    }
+
+    function countPrayers(member) {
+      return countPrayersFromLogs(member?.prayerLogs);
+    }
+
+    function calcBiblePct(checkedCount) {
+      return Math.min(100, Math.round((checkedCount / 66) * 100));
+    }
+
+    function getTargetRounds(member) {
+      const raw = String(member?.bibleRound || '1독');
+      const num = parseInt(raw.replace(/[^0-9]/g, ''), 10);
+      return Number.isFinite(num) && num >= 1 ? num : 1;
+    }
+
+    function getCumulativeBible(member) {
+      const completed = Number(member?.completedRounds || 0);
+      const current = (member?.checkedBooks || []).length;
+      const totalBooks = completed * 66 + current;
+      const targetRounds = getTargetRounds(member);
+      const targetBooks = targetRounds * 66;
+      const currentPct = calcBiblePct(current);
+      const totalPct = completed * 100 + currentPct;
+      const targetPct = Math.min(100, Math.round((totalBooks / targetBooks) * 100));
+      return { completed, current, totalBooks, targetRounds, targetBooks, currentPct, totalPct, targetPct };
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add('hidden'), 2000);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/[&<>"']/g, (c) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+    }
+
+    function renderGoalButtons(containerId, currentGoal) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      container.innerHTML = PRAYER_GOALS.map((g) => {
+        const active = Number(currentGoal || 100) === g;
+        return `
+          <button type="button" data-pgoal="${g}"
+            class="prayer-goal-btn py-2 rounded-xl text-xs font-extrabold border transition ${
+              active
+                ? 'bg-sage text-white border-sage shadow-sm'
+                : 'bg-ivory text-gray-600 border-cream hover:border-sage/50'
+            }">
+            기도${g}
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.prayer-goal-btn').forEach((btn) => {
+        btn.onclick = () => {
+          const cur = getCurrentMember();
+          if (!cur) return;
+          cur.prayerGoal = Number(btn.dataset.pgoal);
+          saveMember(cur);
+          renderAll();
+          showToast(`기도 작정 목표가 기도${cur.prayerGoal}(으)로 설정되었습니다.`);
+        };
+      });
+    }
+
+    // ==================== 렌더링 함수 ====================
+    function renderAll() {
+      const m = getCurrentMember();
+      if (!m) {
+        document.getElementById('loginScreen').classList.remove('hidden');
+        return;
+      }
+      document.getElementById('loginScreen').classList.add('hidden');
+      const displayLabel = `${m.name} ${m.role || '성도'}`;
+      document.getElementById('headerUserPill').textContent = displayLabel;
+      document.getElementById('dropdownUserName').textContent = displayLabel;
+      document.getElementById('dropdownUserPin').textContent = `휴대폰 뒷자리 ${m.pin}`;
+
+      renderHome(m);
+      renderBible(m);
+      renderPrayer(m);
+      renderPastor();
+    }
+
+    function renderBibleRoundButtons(containerId, currentRound) {
+      const wrap = document.getElementById(containerId);
+      if (!wrap) return;
+      wrap.innerHTML = BIBLE_ROUNDS.map((r) => {
+        const active = (currentRound || '1독') === r.id;
+        return `
+          <button type="button" data-round="${r.id}"
+            class="bible-round-btn py-2 rounded-xl text-sm font-extrabold border transition ${
+              active
+                ? 'bg-gold text-white border-gold shadow-sm'
+                : 'bg-ivory text-gray-600 border-cream hover:border-gold/50'
+            }">
+            ${r.label}
+          </button>
+        `;
+      }).join('');
+      wrap.querySelectorAll('.bible-round-btn').forEach((btn) => {
+        btn.onclick = () => {
+          const cur = getCurrentMember();
+          if (!cur) return;
+          const nextRound = btn.dataset.round;
+          const prevRound = cur.bibleRound || '1독';
+          if (nextRound === prevRound) return;
+
+          const curCount = (cur.checkedBooks || []).length;
+          if (curCount >= 66) {
+            if (!confirm(`${prevRound} 66권 완독을 축하합니다!
+'${nextRound}'(으)로 넘어가면서 66권 체크를 초기화하고 새로 시작할까요?`)) return;
+            cur.completedRounds = Number(cur.completedRounds || 0) + 1;
+            cur.bibleRound = nextRound;
+            cur.checkedBooks = [];
+            saveMember(cur);
+            renderAll();
+            showToast(`${nextRound} 통독을 새로 시작합니다! (66권 초기화 완료)`);
+          } else if (curCount > 0) {
+            if (!confirm(`'${prevRound}'에서 '${nextRound}'(으)로 변경하시겠습니까?
+체크한 ${curCount}권 기록을 초기화할까요?
+
+[확인] 초기화하고 ${nextRound} 시작
+[취소] 기존 체크 유지`)) {
+              cur.bibleRound = nextRound;
+              saveMember(cur);
+              renderAll();
+              showToast(`말씀 통독이 '${cur.bibleRound}'(으)로 변경되었습니다.`);
+              return;
+            }
+            cur.bibleRound = nextRound;
+            cur.checkedBooks = [];
+            saveMember(cur);
+            renderAll();
+            showToast(`${nextRound} 통독을 새로 시작합니다! (66권 초기화 완료)`);
+          } else {
+            cur.bibleRound = nextRound;
+            saveMember(cur);
+            renderAll();
+            showToast(`말씀 통독이 '${cur.bibleRound}'(으)로 선택되었습니다.`);
+          }
+        };
+      });
+    }
+
+    function formatBibleHeaderHtml(bStats) {
+      const doneText = bStats.completed > 0 ? `통독 ${bStats.completed}독, ` : '';
+      return `<span class="text-gold">말씀100</span> : ${doneText}누적 ${bStats.totalBooks}권/${bStats.targetBooks}권 <span class="text-gold">(${bStats.targetPct}%)</span>`;
+    }
+
+    function formatPrayerHeaderHtml(pCount, pGoal, pPct) {
+      return `<span class="text-sage">기도100</span> : 누적 ${pCount}회 참석/${pGoal}회 <span class="text-sage">(${pPct}%)</span>`;
+    }
+
+    function renderHome(m) {
+      const bStats = getCumulativeBible(m);
+      const roundLabel = m.bibleRound || '1독';
+      document.getElementById('homeBibleLine').innerHTML = formatBibleHeaderHtml(bStats);
+      document.getElementById('homeBibleBar').style.width = `${bStats.targetPct}%`;
+      renderBibleRoundButtons('homeBibleRoundBtns', roundLabel);
+
+      const pGoal = Number(m.prayerGoal || 100);
+      const pCount = countPrayers(m);
+      const pPct = Math.min(100, Math.round((pCount / pGoal) * 100));
+      document.getElementById('homePrayerLine').innerHTML = formatPrayerHeaderHtml(pCount, pGoal, pPct);
+      document.getElementById('homePrayerBar').style.width = `${pPct}%`;
+      renderGoalButtons('homePrayerGoalBtns', pGoal);
+    }
+
+    function renderBible(m) {
+      const checked = new Set(m.checkedBooks || []);
+      const bStats = getCumulativeBible(m);
+      const bCount = bStats.current;
+      document.getElementById('bibleTabLine').innerHTML = formatBibleHeaderHtml(bStats);
+      document.getElementById('bibleProgressBar').style.width = `${bStats.targetPct}%`;
+
+      // 독수 선택 박스 렌더링
+      const curRound = m.bibleRound || '1독';
+      renderBibleRoundButtons('bibleRoundBtns', curRound);
+
+      // 66권 완독 시 다음 통독 시작하기 버튼 표시
+      const nextBtn = document.getElementById('btnNextBibleRound');
+      if (bCount >= 66) nextBtn.classList.remove('hidden');
+      else nextBtn.classList.add('hidden');
+
+      document.querySelectorAll('.bible-filter-btn').forEach((btn) => {
+        const active = btn.dataset.filter === state.bibleFilter;
+        btn.className = active
+          ? 'bible-filter-btn py-1.5 rounded-lg text-xs font-extrabold transition bg-white text-navy shadow-sm'
+          : 'bible-filter-btn py-1.5 rounded-lg text-xs font-extrabold transition text-gray-500';
+      });
+
+      const list = state.bibleFilter === 'ALL'
+        ? BIBLE_BOOKS
+        : BIBLE_BOOKS.filter((b) => b.t === state.bibleFilter);
+
+      const grid = document.getElementById('bibleGrid');
+      grid.innerHTML = list.map((b) => {
+        const isOn = checked.has(b.id);
+        return `
+          <button type="button" data-book="${b.id}"
+            class="book-btn flex items-center justify-between px-2.5 py-1.5 rounded-xl border-2 text-left transition active:scale-[0.97] min-h-[42px] ${
+              isOn
+                ? 'bg-gold-soft border-gold text-navy shadow-sm'
+                : 'bg-white border-cream text-gray-700 hover:border-gold/50'
+            }">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span class="w-6 h-6 rounded-md text-[10px] font-extrabold flex items-center justify-center shrink-0 ${
+                isOn ? 'bg-gold text-white' : 'bg-cream text-gray-600'
+              }">${b.abbr}</span>
+              <span class="text-[14px] font-extrabold truncate">${b.name}</span>
+            </div>
+            <span class="w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-bold shrink-0 ${
+              isOn ? 'bg-navy text-white' : 'border-2 border-gray-200 text-transparent'
+            }">✓</span>
+          </button>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.book-btn').forEach((btn) => {
+        btn.onclick = () => {
+          const cur = getCurrentMember();
+          if (!cur) return;
+          const set = new Set(cur.checkedBooks || []);
+          const id = btn.dataset.book;
+          if (set.has(id)) set.delete(id);
+          else set.add(id);
+          cur.checkedBooks = Array.from(set);
+          saveMember(cur);
+          renderAll();
+        };
+      });
+    }
+
+    function renderPrayer(m) {
+      const goal = Number(m.prayerGoal || 100);
+      const total = countPrayers(m);
+      const pct = Math.min(100, Math.round((total / goal) * 100));
+      document.getElementById('prayerTabLine').innerHTML = formatPrayerHeaderHtml(total, goal, pct);
+      document.getElementById('prayerProgressBar').style.width = `${pct}%`;
+      renderGoalButtons('prayerTabGoalBtns', goal);
+
+      document.getElementById('calTitle').textContent = `${state.calYear}년 ${state.calMonth + 1}월`;
+      const firstDay = new Date(state.calYear, state.calMonth, 1).getDay();
+      const daysInMonth = new Date(state.calYear, state.calMonth + 1, 0).getDate();
+      const logs = m.prayerLogs || {};
+
+      let html = '';
+      for (let i = 0; i < firstDay; i++) html += '<div></div>';
+      for (let d = 1; d <= daysInMonth; d++) {
+        const key = fmtDate(state.calYear, state.calMonth, d);
+        const entries = Array.isArray(logs[key]) ? logs[key] : [];
+        const hasLog = entries.length > 0;
+        const isToday = key === todayKey;
+        const dow = (firstDay + d - 1) % 7;
+        const isHoliday = Boolean(KR_HOLIDAYS[key]);
+        const numColor = (dow === 0 || isHoliday)
+          ? 'text-rose-600'
+          : (dow === 6 ? 'text-blue-600' : (hasLog ? 'text-sage' : 'text-gray-800'));
+        html += `
+          <button type="button" data-date="${key}" title="${isHoliday ? KR_HOLIDAYS[key] : ''}"
+            class="cal-day h-8 rounded-lg flex flex-col items-center justify-center transition active:scale-95 ${
+              hasLog
+                ? 'bg-sage-soft font-extrabold border border-sage/40'
+                : isToday
+                ? 'bg-gold-soft font-extrabold border-2 border-gold'
+                : 'hover:bg-cream font-semibold'
+            }">
+            <span class="text-sm font-extrabold leading-none ${numColor}">${d}</span>
+            ${hasLog
+              ? `<span class="mt-0.5 flex gap-0.5">${entries.slice(0, 3).map(() => '<span class="w-1 h-1 rounded-full bg-sage"></span>').join('')}</span>`
+              : ''}
+          </button>
+        `;
+      }
+      const calGrid = document.getElementById('calGrid');
+      calGrid.innerHTML = html;
+      calGrid.querySelectorAll('.cal-day').forEach((btn) => {
+        btn.onclick = () => openPrayerModal(btn.dataset.date);
+      });
+
+      const recentEl = document.getElementById('recentPrayerList');
+      const dates = Object.keys(logs)
+        .filter((k) => Array.isArray(logs[k]) && logs[k].length > 0)
+        .sort()
+        .reverse()
+        .slice(0, 15);
+
+      if (dates.length === 0) {
+        recentEl.innerHTML = '<p class="text-xs text-gray-400 text-center py-4">아직 기록된 기도회 출석이 없습니다.</p>';
+      } else {
+        recentEl.innerHTML = dates.map((dk) => {
+          const tags = logs[dk].map((tid) => {
+            const pt = PRAYER_TYPES.find((p) => p.id === tid) || { label: tid, badge: 'bg-gray-100 text-gray-700' };
+            return `<span class="text-xs font-bold px-2.5 py-1 rounded-full ${pt.badge}">${pt.label}</span>`;
+          }).join(' ');
+          return `
+            <div class="flex items-center justify-between py-2 border-b border-cream last:border-none">
+              <span class="text-sm font-extrabold text-navy">${dk}</span>
+              <div class="flex flex-wrap gap-1 justify-end">${tags}</div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function openPrayerModal(dateKey) {
+      const m = getCurrentMember();
+      if (!m) return;
+      state.selectedDate = dateKey;
+      document.getElementById('modalDateTitle').textContent = dateKey;
+      const existing = new Set((m.prayerLogs || {})[dateKey] || []);
+
+      document.getElementById('prayerTypeList').innerHTML = PRAYER_TYPES.map((t) => {
+        const checked = existing.has(t.id);
+        return `
+          <label class="flex items-center justify-between p-4 rounded-2xl border-2 cursor-pointer transition ${
+            checked ? 'bg-sage-soft border-sage' : 'bg-white border-cream'
+          }">
+            <span class="text-base font-extrabold text-navy">${t.label}</span>
+            <input type="checkbox" value="${t.id}" ${checked ? 'checked' : ''} class="w-6 h-6 accent-[#4F6F52]" />
+          </label>
+        `;
+      }).join('');
+      document.getElementById('prayerModal').classList.remove('hidden');
+    }
+
+    function renderPastorAuthBar() {
+      const card = document.getElementById('pastorAuthCard');
+      const status = document.getElementById('pastorAuthStatus');
+      const btnToggle = document.getElementById('btnPastorAuthToggle');
+      const btnPinChange = document.getElementById('btnPastorPinChange');
+      const btnAdd = document.getElementById('btnPastorAddMember');
+
+      const btnExport = document.getElementById('btnExportCSV');
+      const lockedNotice = document.getElementById('pastorLockedNotice');
+      const kpiGrid = document.getElementById('pastorKpiGrid');
+      const weeklyCard = document.getElementById('pastorWeeklyChartCard');
+      const searchInput = document.getElementById('pastorSearch');
+      const listEl = document.getElementById('pastorList');
+
+      if (state.pastorAuthed) {
+        card.className = 'bg-emerald-50/70 rounded-2xl px-3 py-2.5 border-2 border-emerald-200 shadow-sm flex items-center justify-between gap-2 shrink-0';
+        status.textContent = '🔓 교역자 열람·편집 모드';
+        status.className = 'text-xs font-extrabold text-emerald-800 truncate';
+        btnToggle.textContent = '잠금';
+        btnToggle.className = 'text-[11px] font-extrabold bg-gray-700 text-white px-2.5 py-1.5 rounded-lg';
+        btnPinChange.classList.remove('hidden');
+        btnAdd.classList.remove('hidden');
+        btnExport.classList.remove('hidden');
+        lockedNotice.classList.add('hidden');
+        kpiGrid.classList.remove('hidden');
+        weeklyCard.classList.remove('hidden');
+        searchInput.classList.remove('hidden');
+        listEl.classList.remove('hidden');
+      } else {
+        card.className = 'bg-white rounded-2xl px-3 py-2.5 border-2 border-cream shadow-sm flex items-center justify-between gap-2 shrink-0';
+        status.textContent = '🔒 교역자 확인';
+        status.className = 'text-xs font-extrabold text-navy truncate';
+        btnToggle.textContent = '교역자 인증';
+        btnToggle.className = 'text-[11px] font-extrabold bg-navy text-white px-2.5 py-1.5 rounded-lg';
+        btnPinChange.classList.add('hidden');
+        btnAdd.classList.add('hidden');
+        btnExport.classList.add('hidden');
+        lockedNotice.classList.remove('hidden');
+        document.getElementById('pastorAchieverBox').classList.add('hidden');
+        kpiGrid.classList.add('hidden');
+        weeklyCard.classList.add('hidden');
+        searchInput.classList.add('hidden');
+        listEl.classList.add('hidden');
+      }
+    }
+
+    function renderPublicSummary() {
+      const totalMembers = state.members.length;
+      const bibleParticipants = state.members.filter((m) => getCumulativeBible(m).totalBooks > 0).length;
+      const biblePartPct = totalMembers > 0 ? Math.round((bibleParticipants / totalMembers) * 100) : 0;
+      const bibleTotalBooks = state.members.reduce((sum, m) => sum + getCumulativeBible(m).totalBooks, 0);
+      const bibleCompletedRounds = state.members.reduce((sum, m) => sum + getCumulativeBible(m).completed, 0);
+      const bibleTotalRoundsNum = bibleTotalBooks / 66;
+      const bibleTotalRoundsFloat = bibleTotalRoundsNum.toFixed(1);
+      const bibleGoal100Pct = Math.min(100, Math.round((bibleTotalRoundsNum / 100) * 100));
+      const bibleAvgPct = totalMembers > 0
+        ? Math.round(state.members.reduce((sum, m) => sum + getCumulativeBible(m).targetPct, 0) / totalMembers)
+        : 0;
+
+      const prayerParticipants = state.members.filter((m) => countPrayers(m) > 0).length;
+      const prayerTotalCount = state.members.reduce((sum, m) => sum + countPrayers(m), 0);
+      const prayerTotalGoal = state.members.reduce((sum, m) => sum + Number(m.prayerGoal || 100), 0);
+      const prayerPartPct = prayerTotalGoal > 0 ? Math.min(100, Math.round((prayerTotalCount / prayerTotalGoal) * 100)) : 0;
+      const prayerAvgPct = totalMembers > 0
+        ? Math.round(state.members.reduce((sum, m) => sum + Math.min(100, Math.round((countPrayers(m) / Number(m.prayerGoal || 100)) * 100)), 0) / totalMembers)
+        : 0;
+
+      const countByPrayerType = (typeId) =>
+        state.members.reduce((sum, m) => {
+          return sum + Object.values(m.prayerLogs || {}).reduce((s, arr) => {
+            if (!Array.isArray(arr)) return s;
+            return s + arr.filter((t) => t === typeId).length;
+          }, 0);
+        }, 0);
+
+      document.getElementById('pubTotalMembers').textContent = totalMembers;
+      document.getElementById('pubBibleParticipants').textContent = bibleParticipants;
+      document.getElementById('pubBibleGoalPct').textContent = bibleGoal100Pct;
+      document.getElementById('pubBibleBar').style.width = `${bibleGoal100Pct}%`;
+      document.getElementById('pubBibleAvgPct').textContent = `${bibleAvgPct}%`;
+      document.getElementById('pubBibleTotalBooks').textContent = `${bibleTotalBooks}권`;
+      document.getElementById('pubBibleTotalRounds').innerHTML = `${bibleTotalRoundsFloat}독 <span class="text-xs font-semibold text-gray-500">(완독 ${bibleCompletedRounds}독)</span>`;
+
+      document.getElementById('pubPrayerParticipants').textContent = prayerParticipants;
+      document.getElementById('pubPrayerPartPct').textContent = prayerPartPct;
+      document.getElementById('pubPrayerBar').style.width = `${prayerPartPct}%`;
+      document.getElementById('pubPrayerTotalCount').textContent = `${prayerTotalCount}회`;
+      document.getElementById('pubPrayerDawnCnt').textContent = `${countByPrayerType('dawn')}회`;
+      document.getElementById('pubPrayerFridayCnt').textContent = `${countByPrayerType('friday')}회`;
+      document.getElementById('pubPrayerWedCnt').textContent = `${countByPrayerType('wed')}회`;
+      document.getElementById('pubPrayerEtcCnt').textContent = `${countByPrayerType('etc')}회`;
+    }
+
+    function renderPastor() {
+      renderPublicSummary();
+      renderPastorAuthBar();
+      if (!state.pastorAuthed) {
+        document.getElementById('pastorList').innerHTML = '';
+        return;
+      }
+
+      const totalMembers = state.members.length;
+      const avgBible = totalMembers > 0
+        ? Math.round(state.members.reduce((sum, m) => sum + getCumulativeBible(m).targetPct, 0) / totalMembers)
+        : 0;
+      const avgPrayer = totalMembers > 0
+        ? Math.round(state.members.reduce((sum, m) => {
+            const pGoal = Number(m.prayerGoal || 100);
+            const pCnt = countPrayers(m);
+            return sum + (pGoal > 0 ? Math.min(100, Math.round((pCnt / pGoal) * 100)) : 0);
+          }, 0) / totalMembers)
+        : 0;
+
+      document.getElementById('kpiMembers').textContent = totalMembers;
+      document.getElementById('kpiAvgBible').textContent = avgBible;
+      document.getElementById('kpiAvgPrayer').textContent = avgPrayer;
+
+      // 완독자 / 기도회 참석 목표 달성자 자동 표시
+      const bibleAchievers = state.members.filter((m) => {
+        const bs = getCumulativeBible(m);
+        return bs.completed >= 1 || bs.current >= 66 || bs.totalBooks >= bs.targetBooks;
+      }).map((m) => `${m.name}${m.role || ''}`);
+      const prayerAchievers = state.members.filter((m) => {
+        return countPrayers(m) >= Number(m.prayerGoal || 100);
+      }).map((m) => `${m.name}${m.role || ''}`);
+
+      const achBox = document.getElementById('pastorAchieverBox');
+      const achBibleEl = document.getElementById('pastorBibleAchievers');
+      const achPrayerEl = document.getElementById('pastorPrayerAchievers');
+      if (bibleAchievers.length > 0) {
+        achBibleEl.textContent = `🎉 말씀 완독(${bibleAchievers.length}명): ${bibleAchievers.join(', ')}`;
+        achBibleEl.classList.remove('hidden');
+      } else {
+        achBibleEl.classList.add('hidden');
+      }
+      if (prayerAchievers.length > 0) {
+        achPrayerEl.textContent = `🙏 기도 달성(${prayerAchievers.length}명): ${prayerAchievers.join(', ')}`;
+        achPrayerEl.classList.remove('hidden');
+      } else {
+        achPrayerEl.classList.add('hidden');
+      }
+      if (bibleAchievers.length > 0 || prayerAchievers.length > 0) {
+        achBox.classList.remove('hidden');
+      } else {
+        achBox.classList.add('hidden');
+      }
+
+      // 최근 4주별 말씀100·기도100 참여율 그래프 렌더링
+      const chartEl = document.getElementById('pastorWeeklyChart');
+      if (chartEl) {
+        const getWeekBounds = (weeksAgo) => {
+          const d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+          const day = d.getDay(); // 0=Sun
+          const sun = new Date(d);
+          sun.setDate(d.getDate() - day - (weeksAgo * 7));
+          const sat = new Date(sun);
+          sat.setDate(sun.getDate() + 6);
+          return {
+            start: fmtDate(sun.getFullYear(), sun.getMonth(), sun.getDate()),
+            end: fmtDate(sat.getFullYear(), sat.getMonth(), sat.getDate()),
+            label: `${sun.getMonth() + 1}/${sun.getDate()}주`
+          };
+        };
+
+        // 총 24주치 데이터 렌더링, 초기 스크롤은 가장 우측(최근 8주)으로 이동
+        const weekOffsets = [];
+        for (let i = 23; i >= 0; i--) weekOffsets.push(i);
+        const weeks = weekOffsets.map(getWeekBounds);
+        chartEl.innerHTML = weeks.map((w) => {
+          const prayerPart = state.members.filter((m) => {
+            const logs = m.prayerLogs || {};
+            return Object.keys(logs).some((dk) => dk >= w.start && dk <= w.end && Array.isArray(logs[dk]) && logs[dk].length > 0);
+          }).length;
+          const prayerPct = totalMembers > 0 ? Math.round((prayerPart / totalMembers) * 100) : 0;
+
+          const biblePart = state.members.filter((m) => {
+            if (getCumulativeBible(m).totalBooks <= 0) return false;
+            if (w.end >= todayKey) return true;
+            const upd = (m.updatedAt || '').slice(0, 10);
+            return !upd || upd <= w.end;
+          }).length;
+          const biblePct = totalMembers > 0 ? Math.round((biblePart / totalMembers) * 100) : 0;
+
+          return `
+            <div class="flex flex-col items-center gap-1 h-full justify-end w-[42px] shrink-0">
+              <div class="flex items-end gap-0.5 h-10 w-full justify-center">
+                <div class="flex flex-col items-center justify-end h-full w-4">
+                  <span class="text-[8px] font-bold text-gold leading-none mb-0.5">${biblePct}%</span>
+                  <div class="w-full bg-gold rounded-t-sm transition-all duration-300" style="height: ${Math.max(3, Math.round(biblePct * 0.30))}px"></div>
+                </div>
+                <div class="flex flex-col items-center justify-end h-full w-4">
+                  <span class="text-[8px] font-bold text-sage leading-none mb-0.5">${prayerPct}%</span>
+                  <div class="w-full bg-sage rounded-t-sm transition-all duration-300" style="height: ${Math.max(3, Math.round(prayerPct * 0.30))}px"></div>
+                </div>
+              </div>
+              <span class="text-[9px] font-bold text-gray-500 leading-none whitespace-nowrap">${w.label}</span>
+            </div>
+          `;
+        }).join('');
+        const chartWrap = document.getElementById('pastorWeeklyChartWrap');
+        if (chartWrap) {
+          requestAnimationFrame(() => { chartWrap.scrollLeft = chartWrap.scrollWidth; });
+        }
+      }
+
+      const kw = (document.getElementById('pastorSearch').value || '').trim().toLowerCase();
+      const filtered = [...state.members]
+        .filter((m) => !kw || `${m.name} ${m.role || ''} ${m.pin || ''}`.toLowerCase().includes(kw))
+        .sort((a, b) => a.name.localeCompare(b.name, 'ko'));
+
+      const listEl = document.getElementById('pastorList');
+      if (filtered.length === 0) {
+        listEl.innerHTML = '<p class="text-xs text-gray-400 text-center py-6">검색 결과가 없습니다.</p>';
+        return;
+      }
+
+      listEl.innerHTML = filtered.map((m) => {
+        const bs = getCumulativeBible(m);
+        const bCount = bs.totalBooks;
+        const bPct = bs.targetPct;
+        const pCount = countPrayers(m);
+        const pGoal = Number(m.prayerGoal || 100);
+        const pPct = pGoal > 0 ? Math.min(100, Math.round((pCount / pGoal) * 100)) : 0;
+        const round = bs.completed > 0 ? `${bs.completed}독 완료·${m.bibleRound || '2독'}` : (m.bibleRound || '1독');
+        const editControls = state.pastorAuthed
+          ? `
+            <div class="flex items-center gap-1.5 pt-2 mt-2 border-t border-cream">
+              <button type="button" data-edit-id="${escapeHtml(m.id)}"
+                class="btn-edit-member flex-1 text-[11px] font-extrabold bg-navy/10 text-navy py-1.5 rounded-lg">
+                수정 (이름·기록)
+              </button>
+              <button type="button" data-del-id="${escapeHtml(m.id)}"
+                class="btn-del-member px-3 text-[11px] font-extrabold bg-rose-50 text-rose-600 py-1.5 rounded-lg">
+                삭제
+              </button>
+            </div>
+          `
+          : '';
+        return `
+          <div class="bg-white rounded-2xl p-3 border border-cream shadow-sm space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <p class="text-sm font-extrabold text-navy truncate">${escapeHtml(m.name)} ${escapeHtml(m.role || '성도')} <span class="text-[11px] font-semibold text-gray-500">(${escapeHtml(m.pin || '----')})</span></p>
+              <div class="flex items-center gap-1 shrink-0 text-[10px] font-extrabold">
+                <span class="bg-gold-soft text-gold px-2 py-0.5 rounded-lg">말씀 ${bPct}%</span>
+                <span class="bg-sage-soft text-sage px-2 py-0.5 rounded-lg">기도 ${pPct}%</span>
+              </div>
+            </div>
+            <p class="text-[11px] font-bold"><span class="text-amber-700">통독 ${bs.completed}독 / ${escapeHtml(m.bibleRound || '1독')} 목표</span><span class="text-gray-300 mx-1">|</span><span class="text-sage">기도회 참석 ${pCount}회 / 작정 ${pGoal}회</span></p>
+            ${editControls}
+          </div>
+        `;
+      }).join('');
+
+      if (state.pastorAuthed) {
+        listEl.querySelectorAll('.btn-edit-member').forEach((btn) => {
+          btn.onclick = () => openEditMemberModal(btn.dataset.editId);
+        });
+        listEl.querySelectorAll('.btn-del-member').forEach((btn) => {
+          btn.onclick = () => confirmAndDeleteMember(btn.dataset.delId);
+        });
+      }
+    }
+
+    function openEditMemberModal(memberId) {
+      if (!state.pastorAuthed) return showToast('교역자 인증이 필요합니다.');
+      const isNew = !memberId;
+      state.editingOriginalId = memberId || null;
+
+      if (isNew) {
+        document.getElementById('editModalTitle').textContent = '새 성도 등록';
+        document.getElementById('editName').value = '';
+        document.getElementById('editPin').value = '';
+        document.getElementById('editRole').value = '성도';
+        document.getElementById('editPrayerGoal').value = '100';
+        state.editingCheckedBooks = new Set();
+        state.editingPrayerLogs = {};
+        document.getElementById('btnDeleteMember').classList.add('hidden');
+      } else {
+        const m = state.members.find((x) => x.id === memberId);
+        if (!m) return;
+        document.getElementById('editModalTitle').textContent = '성도 정보 및 기록 수정';
+        document.getElementById('editName').value = m.name || '';
+        document.getElementById('editPin').value = m.pin || '';
+        document.getElementById('editRole').value = m.role || '성도';
+        document.getElementById('editPrayerGoal').value = String(m.prayerGoal || 100);
+        state.editingCheckedBooks = new Set(m.checkedBooks || []);
+        state.editingPrayerLogs = JSON.parse(JSON.stringify(m.prayerLogs || {}));
+        document.getElementById('btnDeleteMember').classList.remove('hidden');
+      }
+
+      document.getElementById('editAddPrayerDate').value = todayKey;
+      renderEditBibleGrid();
+      renderEditPrayerList();
+      document.getElementById('editMemberModal').classList.remove('hidden');
+    }
+
+    function renderEditBibleGrid() {
+      document.getElementById('editBibleCount').textContent = state.editingCheckedBooks.size;
+      const grid = document.getElementById('editBibleGrid');
+      grid.innerHTML = BIBLE_BOOKS.map((b) => {
+        const isOn = state.editingCheckedBooks.has(b.id);
+        return `
+          <button type="button" data-edit-book="${b.id}"
+            class="edit-book-btn px-2 py-1.5 rounded-lg text-[11px] font-bold text-left truncate border transition ${
+              isOn ? 'bg-gold text-white border-gold' : 'bg-white text-gray-600 border-cream'
+            }">
+            ${isOn ? '✓ ' : ''}${b.name}
+          </button>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.edit-book-btn').forEach((btn) => {
+        btn.onclick = () => {
+          const id = btn.dataset.editBook;
+          if (state.editingCheckedBooks.has(id)) state.editingCheckedBooks.delete(id);
+          else state.editingCheckedBooks.add(id);
+          renderEditBibleGrid();
+        };
+      });
+    }
+
+    function renderEditPrayerList() {
+      document.getElementById('editPrayerCount').textContent = countPrayersFromLogs(state.editingPrayerLogs);
+      const listEl = document.getElementById('editPrayerList');
+      const dates = Object.keys(state.editingPrayerLogs)
+        .filter((k) => Array.isArray(state.editingPrayerLogs[k]) && state.editingPrayerLogs[k].length > 0)
+        .sort()
+        .reverse();
+
+      if (dates.length === 0) {
+        listEl.innerHTML = '<p class="text-xs text-gray-400 text-center py-3 bg-ivory rounded-xl">기록된 기도회 출석이 없습니다.</p>';
+        return;
+      }
+
+      listEl.innerHTML = dates.map((dk) => {
+        const tags = state.editingPrayerLogs[dk].map((tid) => {
+          const pt = PRAYER_TYPES.find((p) => p.id === tid) || { label: tid, badge: 'bg-gray-100 text-gray-700' };
+          return `
+            <span class="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full ${pt.badge}">
+              ${pt.label}
+              <button type="button" data-rm-date="${dk}" data-rm-type="${tid}" class="btn-rm-prayer text-gray-500 hover:text-rose-600 font-extrabold">×</button>
+            </span>
+          `;
+        }).join(' ');
+        return `
+          <div class="flex items-center justify-between gap-2 px-3 py-2 bg-ivory rounded-xl border border-cream">
+            <span class="text-xs font-bold text-navy shrink-0">${dk}</span>
+            <div class="flex flex-wrap gap-1 justify-end">${tags}</div>
+          </div>
+        `;
+      }).join('');
+
+      listEl.querySelectorAll('.btn-rm-prayer').forEach((btn) => {
+        btn.onclick = () => {
+          const dk = btn.dataset.rmDate;
+          const tid = btn.dataset.rmType;
+          const arr = (state.editingPrayerLogs[dk] || []).filter((x) => x !== tid);
+          if (arr.length > 0) state.editingPrayerLogs[dk] = arr;
+          else delete state.editingPrayerLogs[dk];
+          renderEditPrayerList();
+        };
+      });
+    }
+
+    async function confirmAndDeleteMember(memberId) {
+      if (!state.pastorAuthed) return showToast('교역자 인증이 필요합니다.');
+      const m = state.members.find((x) => x.id === memberId);
+      if (!m) return;
+      if (!confirm(`정말 '${m.name} (${m.role || '성도'}, ${m.pin})' 성도와 모든 기록을 삭제하시겠습니까?\n삭제 후에는 복구할 수 없습니다.`)) return;
+
+      state.members = state.members.filter((x) => x.id !== memberId);
+      if (state.currentUserId === memberId) {
+        state.currentUserId = null;
+        try { localStorage.removeItem(STORAGE_USER_KEY); } catch {}
+      }
+      await deleteMemberFromDb(memberId);
+      document.getElementById('editMemberModal').classList.add('hidden');
+      renderAll();
+      showToast(`${m.name} 성도 정보가 삭제되었습니다.`);
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      if (tab === 'prayer') {
+        const curNow = new Date();
+        state.calYear = curNow.getFullYear();
+        state.calMonth = curNow.getMonth();
+        const curMember = getCurrentMember();
+        if (curMember) renderPrayer(curMember);
+      }
+      ['home', 'bible', 'prayer', 'pastor'].forEach((t) => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
+      });
+      const styles = {
+        home: {
+          active: 'bg-navy text-white border-navy shadow-md',
+          inactive: 'bg-slate-100 text-navy border-navy/25'
+        },
+        bible: {
+          active: 'bg-gold text-white border-gold shadow-md',
+          inactive: 'bg-[#FFF9EC] text-gold border-gold/50'
+        },
+        prayer: {
+          active: 'bg-sage text-white border-sage shadow-md',
+          inactive: 'bg-[#F2F8F2] text-sage border-sage/50'
+        },
+        pastor: {
+          active: 'bg-navy text-white border-navy shadow-md',
+          inactive: 'bg-slate-100 text-navy border-navy/25'
+        }
+      };
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        const t = btn.dataset.tab;
+        const active = t === tab;
+        const st = styles[t] || styles.home;
+        btn.className = `nav-btn flex flex-col items-center justify-center py-2 px-1 rounded-2xl gap-0.5 transition active:scale-95 font-extrabold border-2 ${active ? st.active : st.inactive}`;
+      });
+    }
+
+    function exportCSV() {
+      if (!state.pastorAuthed) return showToast('교역자 인증이 필요합니다.');
+      const headers = ['이름', '휴대폰뒷자리', '직분', '말씀 통독', '완독 횟수(독)', '누적 읽기(권)', '누적 진행률(%)', '기도 작정', '기도 출석(회)'];
+      const rows = state.members.map((m) => {
+        const bs = getCumulativeBible(m);
+        const pCount = countPrayers(m);
+        return [m.name, m.pin || '', m.role || '성도', m.bibleRound || '1독', bs.completed, bs.totalBooks, `${bs.totalPct}%`, `기도${m.prayerGoal || 100}`, pCount];
+      });
+      const csv = '\uFEFF' + [headers, ...rows].map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = '주님의길교회_말씀100_기도100_현황.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('CSV 파일이 다운로드되었습니다.');
+    }
+
+    function bindEvents() {
+      document.getElementById('btnEasyLogin').onclick = () => {
+        const name = document.getElementById('loginName').value.trim();
+        const pin = document.getElementById('loginPin').value.replace(/\D/g, '').slice(0, 4);
+        const role = document.getElementById('loginRole').value.trim() || '성도';
+        if (!name) return showToast('성함을 입력해 주세요.');
+        if (pin.length !== 4) return showToast('휴대폰 뒷자리 4자리를 입력해 주세요.');
+
+        const id = `${name}_${pin}`;
+        let member = state.members.find((m) => m.id === id);
+        if (!member) {
+          member = { id, name, pin, role, bibleRound: '1독', completedRounds: 0, prayerGoal: 100, checkedBooks: [], prayerLogs: {} };
+          state.members.push(member);
+        } else {
+          member.role = role;
+        }
+        state.currentUserId = id;
+        try { localStorage.setItem(STORAGE_USER_KEY, id); } catch {}
+        saveMember(member);
+        renderAll();
+        showToast(`${name} ${role}님, 환영합니다!`);
+      };
+
+      document.querySelectorAll('.demo-login-btn').forEach((btn) => {
+        btn.onclick = () => {
+          const id = btn.dataset.demo;
+          if (!state.members.some((m) => m.id === id)) {
+            const demo = DEMO_MEMBERS.find((d) => d.id === id);
+            if (demo) state.members.push({ ...demo });
+          }
+          state.currentUserId = id;
+          try { localStorage.setItem(STORAGE_USER_KEY, id); } catch {}
+          renderAll();
+          showToast('체험 계정으로 로그인되었습니다.');
+        };
+      });
+
+      const dropdown = document.getElementById('userDropdown');
+      document.getElementById('btnUserMenu').onclick = (e) => {
+        e.stopPropagation();
+        dropdown.classList.toggle('hidden');
+      };
+      document.addEventListener('click', () => dropdown.classList.add('hidden'));
+      document.getElementById('btnLogout').onclick = () => {
+        state.currentUserId = null;
+        state.pastorAuthed = false;
+        try { localStorage.removeItem(STORAGE_USER_KEY); } catch {}
+        dropdown.classList.add('hidden');
+        renderAll();
+      };
+
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        btn.onclick = () => switchTab(btn.dataset.tab);
+      });
+
+      document.getElementById('btnQuickBible').onclick = () => switchTab('bible');
+      document.getElementById('btnQuickPrayer').onclick = () => {
+        switchTab('prayer');
+        openPrayerModal(todayKey);
+      };
+
+      // 현재 통독 66권 체크 초기화
+      document.getElementById('btnResetBibleChecks').onclick = () => {
+        const cur = getCurrentMember();
+        if (!cur) return;
+        const roundLabel = cur.bibleRound || '1독';
+        const cnt = (cur.checkedBooks || []).length;
+        if (cnt === 0) return showToast('이미 체크된 성경이 없습니다.');
+        if (!confirm(`현재 '${roundLabel}'에서 체크한 ${cnt}권을 모두 초기화하시겠습니까?`)) return;
+        cur.checkedBooks = [];
+        saveMember(cur);
+        renderAll();
+        showToast(`${roundLabel} 66권 체크가 초기화되었습니다.`);
+      };
+
+      // 다음 통독 시작하기
+      document.getElementById('btnNextBibleRound').onclick = () => {
+        const cur = getCurrentMember();
+        if (!cur) return;
+        const idx = BIBLE_ROUNDS.findIndex((r) => r.id === (cur.bibleRound || '1독'));
+        const nextRound = BIBLE_ROUNDS[Math.min(BIBLE_ROUNDS.length - 1, idx + 1)].id;
+        if (!confirm(`66권 완독을 축하합니다!\n'${nextRound}'(으)로 넘어가면서 66권 체크를 초기화하고 새로 시작할까요?`)) return;
+        cur.completedRounds = Number(cur.completedRounds || 0) + 1;
+        cur.bibleRound = nextRound;
+        cur.checkedBooks = [];
+        saveMember(cur);
+        renderAll();
+        showToast(`${nextRound} 통독을 시작합니다! (66권 초기화 완료)`);
+      };
+
+      document.querySelectorAll('.bible-filter-btn').forEach((btn) => {
+        btn.onclick = () => {
+          state.bibleFilter = btn.dataset.filter;
+          renderBible(getCurrentMember());
+        };
+      });
+
+      document.getElementById('btnPrevMonth').onclick = () => {
+        if (state.calMonth === 0) { state.calMonth = 11; state.calYear--; }
+        else state.calMonth--;
+        renderPrayer(getCurrentMember());
+      };
+      document.getElementById('btnNextMonth').onclick = () => {
+        if (state.calMonth === 11) { state.calMonth = 0; state.calYear++; }
+        else state.calMonth++;
+        renderPrayer(getCurrentMember());
+      };
+
+      document.getElementById('btnClosePrayerModal').onclick = () => {
+        document.getElementById('prayerModal').classList.add('hidden');
+      };
+      document.getElementById('btnSavePrayer').onclick = () => {
+        const cur = getCurrentMember();
+        if (!cur) return;
+        const vals = Array.from(document.querySelectorAll('#prayerTypeList input:checked')).map((el) => el.value);
+        cur.prayerLogs = cur.prayerLogs || {};
+        if (vals.length > 0) cur.prayerLogs[state.selectedDate] = vals;
+        else delete cur.prayerLogs[state.selectedDate];
+        saveMember(cur);
+        document.getElementById('prayerModal').classList.add('hidden');
+        renderAll();
+        showToast(`${state.selectedDate} 출석이 저장되었습니다.`);
+      };
+
+      document.getElementById('pastorSearch').oninput = renderPastor;
+      document.getElementById('btnExportCSV').onclick = exportCSV;
+
+      document.getElementById('btnPastorAuthToggle').onclick = () => {
+        if (state.pastorAuthed) {
+          state.pastorAuthed = false;
+          renderPastor();
+          showToast('교역자 편집 모드가 잠겼습니다.');
+        } else {
+          document.getElementById('pastorPinInput').value = '';
+          document.getElementById('pastorAuthModal').classList.remove('hidden');
+          setTimeout(() => document.getElementById('pastorPinInput').focus(), 100);
+        }
+      };
+
+      document.getElementById('btnCancelPastorAuth').onclick = () => {
+        document.getElementById('pastorAuthModal').classList.add('hidden');
+      };
+
+      const checkPastorPin = () => {
+        const input = document.getElementById('pastorPinInput').value.trim();
+        if (input === state.pastorPin) {
+          state.pastorAuthed = true;
+          document.getElementById('pastorAuthModal').classList.add('hidden');
+          renderPastor();
+          showToast('교역자 인증이 완료되었습니다.');
+        } else {
+          showToast('비밀번호가 일치하지 않습니다.');
+          document.getElementById('pastorPinInput').select();
+        }
+      };
+      document.getElementById('btnConfirmPastorAuth').onclick = checkPastorPin;
+      document.getElementById('pastorPinInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') checkPastorPin();
+      });
+
+      document.getElementById('btnPastorPinChange').onclick = () => {
+        document.getElementById('newPastorPin').value = '';
+        document.getElementById('newPastorPinConfirm').value = '';
+        document.getElementById('pastorPinChangeModal').classList.remove('hidden');
+      };
+      document.getElementById('btnCancelPinChange').onclick = () => {
+        document.getElementById('pastorPinChangeModal').classList.add('hidden');
+      };
+      document.getElementById('btnSavePinChange').onclick = async () => {
+        const p1 = document.getElementById('newPastorPin').value.trim();
+        const p2 = document.getElementById('newPastorPinConfirm').value.trim();
+        if (p1.length < 4) return showToast('비밀번호는 4자리 이상으로 입력해 주세요.');
+        if (p1 !== p2) return showToast('비밀번호 확인이 일치하지 않습니다.');
+        await savePastorPinToDb(p1);
+        document.getElementById('pastorPinChangeModal').classList.add('hidden');
+        showToast('교역자 비밀번호가 변경되었습니다.');
+      };
+
+      document.getElementById('btnPastorAddMember').onclick = () => openEditMemberModal(null);
+
+      document.getElementById('btnCloseEditModal').onclick = () => {
+        document.getElementById('editMemberModal').classList.add('hidden');
+      };
+
+      document.getElementById('btnEditBibleAll').onclick = () => {
+        state.editingCheckedBooks = new Set(BIBLE_BOOKS.map((b) => b.id));
+        renderEditBibleGrid();
+      };
+      document.getElementById('btnEditBibleNone').onclick = () => {
+        state.editingCheckedBooks = new Set();
+        renderEditBibleGrid();
+      };
+
+      document.getElementById('btnEditAddPrayer').onclick = () => {
+        const dk = document.getElementById('editAddPrayerDate').value;
+        const type = document.getElementById('editAddPrayerType').value;
+        if (!dk) return showToast('날짜를 선택해 주세요.');
+        const arr = state.editingPrayerLogs[dk] || [];
+        if (!arr.includes(type)) arr.push(type);
+        state.editingPrayerLogs[dk] = arr;
+        renderEditPrayerList();
+      };
+
+      document.getElementById('btnDeleteMember').onclick = () => {
+        if (state.editingOriginalId) confirmAndDeleteMember(state.editingOriginalId);
+      };
+
+      document.getElementById('btnSaveEditMember').onclick = async () => {
+        if (!state.pastorAuthed) return showToast('교역자 인증이 필요합니다.');
+        const name = document.getElementById('editName').value.trim();
+        const pin = document.getElementById('editPin').value.replace(/\D/g, '').slice(0, 4);
+        const role = document.getElementById('editRole').value.trim() || '성도';
+        const prayerGoal = Number(document.getElementById('editPrayerGoal').value || 100);
+
+        if (!name) return showToast('성함을 입력해 주세요.');
+        if (pin.length !== 4) return showToast('휴대폰 뒷자리 4자리를 입력해 주세요.');
+
+        const newId = `${name}_${pin}`;
+        const oldId = state.editingOriginalId;
+
+        if (oldId !== newId && state.members.some((m) => m.id === newId)) {
+          return showToast('같은 이름과 뒷자리로 등록된 성도가 이미 있습니다.');
+        }
+
+        const existing = oldId ? state.members.find((m) => m.id === oldId) : null;
+        const updatedMember = {
+          id: newId,
+          name,
+          pin,
+          role,
+          bibleRound: existing?.bibleRound || '1독',
+          completedRounds: Number(existing?.completedRounds || 0),
+          prayerGoal,
+          checkedBooks: Array.from(state.editingCheckedBooks),
+          prayerLogs: state.editingPrayerLogs
+        };
+
+        if (oldId) {
+          if (oldId !== newId) {
+            state.members = state.members.filter((m) => m.id !== oldId);
+            state.members.push(updatedMember);
+            await deleteMemberFromDb(oldId);
+            if (state.currentUserId === oldId) {
+              state.currentUserId = newId;
+              try { localStorage.setItem(STORAGE_USER_KEY, newId); } catch {}
+            }
+          } else {
+            const idx = state.members.findIndex((m) => m.id === oldId);
+            if (idx >= 0) state.members[idx] = updatedMember;
+          }
+        } else {
+          state.members.push(updatedMember);
+        }
+
+        await saveMember(updatedMember);
+        document.getElementById('editMemberModal').classList.add('hidden');
+        renderAll();
+        showToast(oldId ? `${name} 성도 정보가 수정되었습니다.` : `${name} 성도가 추가되었습니다.`);
+      };
+    }
+
+    bindEvents();
+    renderAll();
+    initFirebase();
+  </script>
+</body>
+</html>
